@@ -38,7 +38,7 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             child: Text(
               'Email Address',
-              style: TextStyles.font14DarkGreenMedium,
+              style: AppTextStyles.font14DarkGreenMedium,
             ),
           ),
           GeneralTextField(
@@ -55,7 +55,7 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
           verticalSpace(20.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            child: Text('Password', style: TextStyles.font14DarkGreenMedium),
+            child: Text('Password', style: AppTextStyles.font14DarkGreenMedium),
           ),
           GeneralTextField(
             hintText: 'Password',
@@ -87,7 +87,7 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
               },
               child: Text(
                 'Forgot Password?',
-                style: TextStyles.font14DarkGreenMedium.copyWith(
+                style: AppTextStyles.font14DarkGreenMedium.copyWith(
                   decoration: TextDecoration.underline,
                 ),
               ),
@@ -123,14 +123,14 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
                       icon: Icon(Icons.error, color: Colors.red, size: 32.h),
                       content: Text(
                         error.message,
-                        style: TextStyles.font14DarkGreenMedium,
+                        style: AppTextStyles.font14DarkGreenMedium,
                       ),
                       actions: [
                         TextButton(
                           onPressed: () => context.pop(),
                           child: Text(
                             'Got It',
-                            style: TextStyles.font14LightGrayRegular,
+                            style: AppTextStyles.font14LightGrayRegular,
                           ),
                         ),
                       ],
@@ -142,7 +142,7 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
             },
             child: MainButton(
               buttonText: 'Sign In',
-              textStyle: TextStyles.font16WhiteRegular,
+              textStyle: AppTextStyles.font16WhiteRegular,
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   final email = emailController.text.trim();

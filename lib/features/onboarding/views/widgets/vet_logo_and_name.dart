@@ -14,7 +14,7 @@ class VetLogoAndName extends StatelessWidget {
       children: [
         SvgPicture.asset('assets/svgs/vetcare_logo.svg'),
         horizontalSpace(10.w),
-        Text('VetCare', style: TextStyles.font34BlackBold),
+        Text('VetCare', style: AppTextStyles.font34BlackBold),
       ],
     );
   }

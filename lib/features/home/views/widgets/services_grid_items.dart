@@ -44,22 +44,22 @@ class ServicesGridItems extends StatelessWidget {
       itemBuilder: (context, index) {
         return InkWell(
           onTap: () {
-           switch (items[index]) {
-             case 'Book a visit' :
-               getIt<PersistentTabController>().jumpToTab(3);
-               break;
-             case 'Find a clinic' :
-               //TODO: when build find clinics page
-               break;
-             case 'Chat with vet' :
-               getIt<PersistentTabController>().jumpToTab(1);          
-               break;
-             case 'Pet Shop' :
-               getIt<PersistentTabController>().jumpToTab(2);          
-               break;
+            switch (items[index]) {
+              case 'Book a visit':
+                getIt<PersistentTabController>().jumpToTab(3);
+                break;
+              case 'Find a clinic':
+                //TODO: when build find clinics page
+                break;
+              case 'Chat with vet':
+                getIt<PersistentTabController>().jumpToTab(1);
+                break;
+              case 'Pet Shop':
+                getIt<PersistentTabController>().jumpToTab(2);
+                break;
 
-             default:
-           }
+              default:
+            }
           },
           child: Container(
             padding: EdgeInsets.all(2.h),
@@ -83,7 +83,7 @@ class ServicesGridItems extends StatelessWidget {
           child: Icon(icon, color: AppColors.deepGreen),
         ),
         horizontalSpace(3.w),
-        Text(text, style: TextStyles.font14LightGrayRegular),
+        Text(text, style: AppTextStyles.font14LightGrayRegular),
         const Spacer(),
         CircleAvatar(
           radius: 15.r,

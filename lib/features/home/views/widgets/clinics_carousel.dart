@@ -22,7 +22,11 @@ class ClinicsCarousel extends StatelessWidget {
           return state.whenOrNull(
                 clinicsLoaded: (clinics) {
                   if (clinics == null || clinics.isEmpty) {
-                    return Center(child: Text('Something went wrong. contact the developer team'));
+                    return Center(
+                      child: Text(
+                        'Something went wrong. contact the developer team',
+                      ),
+                    );
                   } else {
                     return ListView.separated(
                       scrollDirection: Axis.horizontal,
@@ -65,12 +69,13 @@ class ClinicsCarousel extends StatelessWidget {
                                     verticalSpace(4.h),
                                     Text(
                                       clinic.name,
-                                      style: TextStyles.font14DarkGreenMedium,
+                                      style:
+                                          AppTextStyles.font14DarkGreenMedium,
                                     ),
                                     verticalSpace(4.h),
                                     Text(
                                       'Open until 8:00 PM',
-                                      style: TextStyles.font12DeepGreenBold,
+                                      style: AppTextStyles.font12DeepGreenBold,
                                     ),
                                   ],
                                 ),

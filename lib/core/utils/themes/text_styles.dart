@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vetcare/core/utils/themes/app_colors.dart';
 import 'package:vetcare/core/utils/themes/font_weight_helper.dart';
 
-class TextStyles {
+class AppTextStyles {
   static TextStyle font34BlackBold = TextStyle(
     fontSize: 34.sp,
     color: Colors.black,
@@ -107,6 +107,11 @@ class TextStyles {
   static TextStyle font12DeepGreenBold = TextStyle(
     fontSize: 12.sp,
     color: AppColors.deepGreen,
+    fontWeight: FontWeightHelper.bold,
+  );
+  static TextStyle font12GreyRegular = TextStyle(
+    fontSize: 12.sp,
+    color: AppColors.lightGrey,
     fontWeight: FontWeightHelper.bold,
   );
 }

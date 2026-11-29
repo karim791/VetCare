@@ -60,12 +60,12 @@ class AppointmentContainer extends StatelessWidget {
                                   children: [
                                     Text(
                                       'No Appointment Yet.',
-                                      style: TextStyles.font16BlackMedium,
+                                      style: AppTextStyles.font16BlackMedium,
                                     ),
                                     verticalSpace(6.h),
                                     Text(
                                       'Tap to book an appoinment',
-                                      style: TextStyles.font12GreenRegular,
+                                      style: AppTextStyles.font12GreenRegular,
                                     ),
                                   ],
                                 ),
@@ -95,7 +95,7 @@ class AppointmentContainer extends StatelessWidget {
                         final status = appointment.status.name;
                         return InkWell(
                           onTap: () {
-                             getIt<PersistentTabController>().jumpToTab(3);
+                            getIt<PersistentTabController>().jumpToTab(3);
                           },
                           child: Container(
                             height: 110.h,
@@ -125,11 +125,12 @@ class AppointmentContainer extends StatelessWidget {
                                       children: [
                                         Text(
                                           day,
-                                          style: TextStyles.font22DeepGreenBold,
+                                          style:
+                                              AppTextStyles.font22DeepGreenBold,
                                         ),
                                         Text(
                                           month,
-                                          style: TextStyles
+                                          style: AppTextStyles
                                               .font18DarkGreenSemiBold,
                                         ),
                                       ],
@@ -151,20 +152,21 @@ class AppointmentContainer extends StatelessWidget {
                                         padding: const EdgeInsets.all(4),
                                         child: Text(
                                           '● ${status[0].toUpperCase()}${status.substring(1)}',
-                                          style: TextStyles.font12GreenRegular,
+                                          style:
+                                              AppTextStyles.font12GreenRegular,
                                         ),
                                       ),
                                     ),
                                     verticalSpace(6.h),
                                     Text(
                                       appointment.reason!,
-                                      style: TextStyles.font16BlackMedium,
+                                      style: AppTextStyles.font16BlackMedium,
                                     ),
                                     verticalSpace(6.h),
                                     Text(
                                       //TODO : edit it when fetch the appointment slots
                                       'Green Paws Clinic',
-                                      style: TextStyles.font14BlackMedium,
+                                      style: AppTextStyles.font14BlackMedium,
                                     ),
                                   ],
                                 ),

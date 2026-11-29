@@ -27,7 +27,7 @@ class OnboardingImageAndText extends StatelessWidget {
           right: 0,
           child: Text(
             'Care For Every Paw',
-            style: TextStyles.font30DeepGreenBold,
+            style: AppTextStyles.font30DeepGreenBold,
             textAlign: TextAlign.center,
           ),
         ),

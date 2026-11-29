@@ -16,16 +16,16 @@ class SignUpBottomSection extends StatelessWidget {
           children: [
             TextSpan(
               text: 'Already have an account?',
-              style: TextStyles.font14LightGrayRegular,
+              style: AppTextStyles.font14LightGrayRegular,
             ),
             TextSpan(
               text: ' Sign In',
-              style: TextStyles.font14DarkGreenMedium.copyWith(
+              style: AppTextStyles.font14DarkGreenMedium.copyWith(
                 decoration: TextDecoration.underline,
               ),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  context.pushAndRemoveUntil (AppRoutes.loginPage);
+                  context.pushAndRemoveUntil(AppRoutes.loginPage);
                 },
             ),
           ],

@@ -16,12 +16,12 @@ class HeadlineWithTextButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(headline, style: TextStyles.font20DarkGreenSemiBold),
+        Text(headline, style: AppTextStyles.font20DarkGreenSemiBold),
         const Spacer(),
         if (buttonText != null) ...[
           TextButton(
             onPressed: onTap,
-            child: Text(buttonText!, style: TextStyles.font14DeepGreenBold),
+            child: Text(buttonText!, style: AppTextStyles.font14DeepGreenBold),
           ),
         ],
       ],

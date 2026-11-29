@@ -75,7 +75,10 @@ class _SignUpTextFieldsWithButtonState
         children: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            child: Text('Full name', style: TextStyles.font14DarkGreenMedium),
+            child: Text(
+              'Full name',
+              style: AppTextStyles.font14DarkGreenMedium,
+            ),
           ),
           GeneralTextField(
             hintText: 'Full name',
@@ -91,7 +94,7 @@ class _SignUpTextFieldsWithButtonState
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             child: Text(
               'Email Address',
-              style: TextStyles.font14DarkGreenMedium,
+              style: AppTextStyles.font14DarkGreenMedium,
             ),
           ),
           GeneralTextField(
@@ -108,7 +111,7 @@ class _SignUpTextFieldsWithButtonState
           verticalSpace(15.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            child: Text('Phone', style: TextStyles.font14DarkGreenMedium),
+            child: Text('Phone', style: AppTextStyles.font14DarkGreenMedium),
           ),
           GeneralTextField(
             hintText: '(01) 000-0000',
@@ -124,7 +127,7 @@ class _SignUpTextFieldsWithButtonState
           verticalSpace(15.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-            child: Text('Password', style: TextStyles.font14DarkGreenMedium),
+            child: Text('Password', style: AppTextStyles.font14DarkGreenMedium),
           ),
           GeneralTextField(
             hintText: 'Password',
@@ -151,7 +154,7 @@ class _SignUpTextFieldsWithButtonState
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             child: Text(
               'Confirm Password',
-              style: TextStyles.font14DarkGreenMedium,
+              style: AppTextStyles.font14DarkGreenMedium,
             ),
           ),
           GeneralTextField(
@@ -179,7 +182,7 @@ class _SignUpTextFieldsWithButtonState
             padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
             child: Text(
               'PassWord Validation',
-              style: TextStyles.font14DarkGreenMedium,
+              style: AppTextStyles.font14DarkGreenMedium,
             ),
           ),
           PasswordValidation(
@@ -220,14 +223,14 @@ class _SignUpTextFieldsWithButtonState
                       icon: Icon(Icons.error, color: Colors.red, size: 32.h),
                       content: Text(
                         error.message,
-                        style: TextStyles.font14DarkGreenMedium,
+                        style: AppTextStyles.font14DarkGreenMedium,
                       ),
                       actions: [
                         TextButton(
                           onPressed: () => context.pop(),
                           child: Text(
                             'Got It',
-                            style: TextStyles.font14LightGrayRegular,
+                            style: AppTextStyles.font14LightGrayRegular,
                           ),
                         ),
                       ],
@@ -238,7 +241,7 @@ class _SignUpTextFieldsWithButtonState
             },
             child: MainButton(
               buttonText: 'Sign Up',
-              textStyle: TextStyles.font16WhiteRegular,
+              textStyle: AppTextStyles.font16WhiteRegular,
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   final fullName = fullNameController.text.trim();
