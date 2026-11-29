@@ -30,9 +30,7 @@ class PetContainer extends StatelessWidget {
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) => InkWell(
-                      onTap: () {
-                        
-                      },
+                      onTap: () {},
                       child: Container(
                         height: 130.h,
                         width: double.infinity,
@@ -61,12 +59,12 @@ class PetContainer extends StatelessWidget {
                               children: [
                                 Text(
                                   'MY PET',
-                                  style: TextStyles.font14WhiteLight,
+                                  style: AppTextStyles.font14WhiteLight,
                                 ),
                                 verticalSpace(8.h),
                                 Text(
                                   'Add Pet Details',
-                                  style: TextStyles.font16WhiteMedium,
+                                  style: AppTextStyles.font16WhiteMedium,
                                 ),
                               ],
                             ),
@@ -130,16 +128,16 @@ class PetContainer extends StatelessWidget {
                                   children: [
                                     Text(
                                       'MY PET',
-                                      style: TextStyles.font14WhiteLight,
+                                      style: AppTextStyles.font14WhiteLight,
                                     ),
                                     verticalSpace(8.h),
                                     Text(
                                       pet.name,
-                                      style: TextStyles.font16WhiteMedium,
+                                      style: AppTextStyles.font16WhiteMedium,
                                     ),
                                     Text(
                                       '${pet.breed} , ${pet.age} yrs',
-                                      style: TextStyles.font14WhiteMedium,
+                                      style: AppTextStyles.font14WhiteMedium,
                                     ),
                                     verticalSpace(8.h),
                                     Text.rich(
@@ -154,7 +152,8 @@ class PetContainer extends StatelessWidget {
                                           ),
                                           TextSpan(
                                             text: 'Care up to date',
-                                            style: TextStyles.font14WhiteLight,
+                                            style:
+                                                AppTextStyles.font14WhiteLight,
                                           ),
                                         ],
                                       ),

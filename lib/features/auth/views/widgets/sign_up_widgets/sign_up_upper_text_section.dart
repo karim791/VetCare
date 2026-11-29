@@ -11,12 +11,12 @@ class SignUpUpperTextSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-         Text('Create account', style: TextStyles.font22DarkGreenBold),
-          verticalSpace(8.h),
-          Text(
-            'Start your pet\'s care journey with VetCare.',
-            style: TextStyles.font14LightGrayRegular,
-          ),
+        Text('Create account', style: AppTextStyles.font22DarkGreenBold),
+        verticalSpace(8.h),
+        Text(
+          'Start your pet\'s care journey with VetCare.',
+          style: AppTextStyles.font14LightGrayRegular,
+        ),
       ],
     );
   }

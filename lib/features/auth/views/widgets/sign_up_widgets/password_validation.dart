@@ -33,24 +33,25 @@ class PasswordValidation extends StatelessWidget {
         buildValidationRow('At least 1 special character', hasSpecialChar),
         verticalSpace(2.h),
         buildValidationRow('At least 8 characters long', hasMinLength),
-        
       ],
     );
   }
 
   Widget buildValidationRow(String text, bool hasValidated) {
-    return Row(children: [
-      CircleAvatar(
-        radius: 2.5,
-        backgroundColor: AppColors.lightGrey,
-      ),
-      horizontalSpace(6.w),
-      Text(text,style: TextStyles.font14DarkGreenMedium.copyWith(
-        decoration: hasValidated ? TextDecoration.lineThrough : null,
+    return Row(
+      children: [
+        CircleAvatar(radius: 2.5, backgroundColor: AppColors.lightGrey),
+        horizontalSpace(6.w),
+        Text(
+          text,
+          style: AppTextStyles.font14DarkGreenMedium.copyWith(
+            decoration: hasValidated ? TextDecoration.lineThrough : null,
             decorationColor: Colors.blueGrey,
             decorationThickness: 2,
             color: hasValidated ? AppColors.lightGrey : AppColors.darkGreen,
-      ),)
-  ],);
+          ),
+        ),
+      ],
+    );
   }
 }

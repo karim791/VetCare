@@ -33,19 +33,21 @@ class BottomSection extends StatelessWidget {
             children: [
               TextSpan(
                 text: 'By logging, you agree to our',
-                style: TextStyles.font14LightGrayRegular,
+                style: AppTextStyles.font14LightGrayRegular,
               ),
               TextSpan(
                 text: ' Terms & Conditions',
-                style: TextStyles.font14DarkGreenMedium,
+                style: AppTextStyles.font14DarkGreenMedium,
               ),
               TextSpan(
                 text: ' and',
-                style: TextStyles.font14LightGrayRegular.copyWith(height: 1.5),
+                style: AppTextStyles.font14LightGrayRegular.copyWith(
+                  height: 1.5,
+                ),
               ),
               TextSpan(
                 text: ' Privacy Policy',
-                style: TextStyles.font14DarkGreenMedium,
+                style: AppTextStyles.font14DarkGreenMedium,
               ),
             ],
           ),
@@ -57,11 +59,11 @@ class BottomSection extends StatelessWidget {
             children: [
               TextSpan(
                 text: 'Don\'t have an account?',
-                style: TextStyles.font14LightGrayRegular,
+                style: AppTextStyles.font14LightGrayRegular,
               ),
               TextSpan(
                 text: ' Sign Up',
-                style: TextStyles.font14DarkGreenMedium.copyWith(
+                style: AppTextStyles.font14DarkGreenMedium.copyWith(
                   decoration: TextDecoration.underline,
                 ),
                 recognizer: TapGestureRecognizer()

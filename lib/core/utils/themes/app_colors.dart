@@ -13,4 +13,5 @@ class AppColors {
   static const Color lighterGrey = Color(0xFFF5F5F5);
   static const Color textFieldBorder = Color(0xFFE6EEEB);
   static const Color lightGreen = Color(0xFFDDF3EE);
+  static const Color lightRed = Color(0xFFD85C5C);
 }

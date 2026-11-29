@@ -9,15 +9,15 @@ class UpperTextSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8.w,),
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Welcome Back!', style: TextStyles.font28DarkGreenBold),
+          Text('Welcome Back!', style: AppTextStyles.font28DarkGreenBold),
           verticalSpace(8.h),
           Text(
             'Sign in to keep your pet\'s care close.',
-            style: TextStyles.font14LightGrayRegular,
+            style: AppTextStyles.font14LightGrayRegular,
           ),
         ],
       ),

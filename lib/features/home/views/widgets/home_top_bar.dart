@@ -14,8 +14,8 @@ class HomeTopBar extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('GOOD MORNING', style: TextStyles.font16DeepGreenBold),
-            Text('Hi, Kareem', style: TextStyles.font26BlackSemiBold),
+            Text('GOOD MORNING', style: AppTextStyles.font16DeepGreenBold),
+            Text('Hi, Kareem', style: AppTextStyles.font26BlackSemiBold),
           ],
         ),
         const Spacer(),
