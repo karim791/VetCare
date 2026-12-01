@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+
 class SupabaseDatabaseServices {
   final SupabaseClient _db;
 
-  SupabaseDatabaseServices({
-    required SupabaseClient supabaseClient,
-  }) : _db = supabaseClient;
+  SupabaseDatabaseServices({required SupabaseClient supabaseClient})
+    : _db = supabaseClient;
 
   // ------------------
   // Write operations
@@ -235,8 +235,7 @@ class SupabaseDatabaseServices {
     }
   }
 
-
-Future<int> rowsCount({
+  Future<int> rowsCount({
     required String table,
     required String column,
     required dynamic value,
@@ -253,4 +252,21 @@ Future<int> rowsCount({
     }
   }
 
+  Future<List<Map<String, dynamic>>> fetchAppointmentNames(String appointmentId) async {
+    try {
+      final data = await _db.rpc(
+        'get_appointment_names',
+        params: {'p_appointment_id': appointmentId},
+      );
+      final rows = data as List<dynamic>;
+
+  return rows
+      .map<Map<String, dynamic>>(
+        (row) => Map<String, dynamic>.from(row as Map),
+      )
+      .toList();
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

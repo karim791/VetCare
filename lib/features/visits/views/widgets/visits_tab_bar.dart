@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vetcare/core/utils/themes/app_colors.dart';
 import 'package:vetcare/features/visits/views/widgets/tab_bar_view/cancelled_tab_bar.dart';
 import 'package:vetcare/features/visits/views/widgets/tab_bar_view/completed_tab_bar.dart';
 import 'package:vetcare/features/visits/views/widgets/tab_bar_view/confirmed_tab_bar.dart';
+
+import '../../../../core/di/dependency_injection.dart';
+import '../../cubit/visits_cubit.dart';
 
 class VisitsTabBar extends StatelessWidget {
   const new({super.key});
@@ -27,9 +31,24 @@ class VisitsTabBar extends StatelessWidget {
             Expanded(
               child: TabBarView(
                 children: [
-                  const ConfirmedTabBar(),
-                  const CompletedTabBar(),
-                  const CancelledTabBar(),
+                  BlocProvider(
+                    create: (_) =>
+                        getIt<VisitsCubit>()
+                          ..fetchAppointmentsList(status: 'confirmed'),
+                    child: const ConfirmedTabBar(),
+                  ),
+                  BlocProvider(
+                    create: (_) =>
+                        getIt<VisitsCubit>()
+                          ..fetchAppointmentsList(status: 'completed'),
+                    child: const CompletedTabBar(),
+                  ),
+                  BlocProvider(
+                    create: (_) =>
+                        getIt<VisitsCubit>()
+                          ..fetchAppointmentsList(status: 'cancelled'),
+                    child: const CancelledTabBar(),
+                  ),
                 ],
               ),
             ),
