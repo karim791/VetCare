@@ -6,14 +6,16 @@ import 'package:vetcare/features/auth/cubit/auth_cubit.dart';
 import 'package:vetcare/features/auth/services/auth_services.dart';
 import 'package:vetcare/features/home/cubit/home_cubit.dart';
 import 'package:vetcare/features/home/services/home_services.dart';
+import 'package:vetcare/features/visits/cubit/visits_cubit.dart';
+import 'package:vetcare/features/visits/services/visits_services.dart';
 
 final getIt = GetIt.instance;
 
 void setupGetIt(SupabaseClient supabaseClient) {
   // PersistentTapController
   getIt.registerLazySingleton<PersistentTabController>(
-  () => PersistentTabController(initialIndex: 0),
-);
+    () => PersistentTabController(initialIndex: 0),
+  );
   // Supabase Client
   getIt.registerSingleton<SupabaseClient>(supabaseClient);
 
@@ -36,13 +38,21 @@ void setupGetIt(SupabaseClient supabaseClient) {
   // Home Services
   getIt.registerLazySingleton<HomeServices>(
     () => HomeServicesImpl(
-        supabaseClient: getIt<SupabaseClient>(),
+      supabaseClient: getIt<SupabaseClient>(),
       supabaseDatabaseServices: getIt<SupabaseDatabaseServices>(),
     ),
   );
 
   // Home Cubit
-  getIt.registerFactory<HomeCubit>(
-    ()=>HomeCubit(getIt<HomeServices>() )
+  getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt<HomeServices>()));
+
+  // Visits Services
+  getIt.registerLazySingleton<VisitsServices>(
+    () => VisitsServicesImpl(
+      supabaseDatabaseServices: getIt<SupabaseDatabaseServices>(),
+    ),
   );
+
+  // Visits Cubit
+  getIt.registerFactory<VisitsCubit>(()=>VisitsCubit(getIt<VisitsServices>()));
 }

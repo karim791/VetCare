@@ -1,16 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:vetcare/features/visits/views/widgets/appointment_card.dart';
 import 'package:vetcare/features/visits/views/widgets/empty_appointment_widget.dart';
+
+import '../../../cubit/visits_cubit.dart';
+import '../../../cubit/visits_state.dart';
 
 class CompletedTabBar extends StatelessWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final appointments = [];
-    if (appointments.isEmpty) {
-      return EmptyAppointmentsWidget(
+     return BlocBuilder<VisitsCubit, VisitsState>(
+      buildWhen: (previous, current) =>
+          current is VisitsLoading ||
+          current is VisitsLoaded ||
+          current is VisitsFailure,
+      builder: (context, state) {
+        return state.whenOrNull(
+              loading: () =>
+                  const Center(child: CircularProgressIndicator.adaptive()),
+              loaded: (appointments) {
+                if (appointments == null || appointments.isEmpty) {
+                    return EmptyAppointmentsWidget(
         icon: Icons.check_rounded,
         title: 'No completed visits',
         description: 'Your appointment history will appear here.',
@@ -18,25 +32,42 @@ class CompletedTabBar extends StatelessWidget {
           // Navigate to booking page
         },
       );
-    }
-
-    return ListView.separated(
-      itemCount: appointments.length,
-      separatorBuilder: (context, index) => SizedBox(height: 8.h),
-      itemBuilder: (context, index) {
-        return AppointmentCard(
-            day: '12',
-            month: 'OCT',
-            title: 'Annual wellness check',
-            status: 'confirmed',
-            time: '10:30',
-            duration: '30 min',
-            doctorName: 'doctorName',
-            clinicName: 'clinicName',
-            doctorImage: '',
-            onViewDetails: () {},
-            onGetDirections: () {},
-          );
+                } else {
+                  return ListView.separated(
+                    itemCount: appointments.length,
+                    separatorBuilder: (context, index) => SizedBox(height: 8.h),
+                    itemBuilder: (context, index) {
+                      final appointment = appointments[index];
+                      final time = DateFormat('hh:mm')
+                          .format(appointment.appointment);
+                      final String day = DateFormat('d')
+                          .format(appointment.appointment);
+                      final String month = DateFormat(
+                        'MMM',
+                        'en',
+                      ).format(appointment.appointment).toUpperCase();
+                      final status = appointment.status.name;
+                      return AppointmentCard(
+                        day: day,
+                        month: month,
+                        title: appointment.reason ?? 'Regular Visit',
+                        status: status,
+                        time: time,
+                        duration: '30 min',
+                        doctorName:
+                            appointment.doctorName ?? 'Doctor Name',
+                        clinicName: appointment.clinicName ?? 'Clinic Name',
+                        doctorImage: '',
+                        onViewDetails: () {},
+                        onGetDirections: () {},
+                      );
+                    },
+                  );
+                }
+              },
+              failure: (error) => Center(child: Text(error.message)),
+            ) ??
+            const SizedBox.shrink();
       },
     );
   }

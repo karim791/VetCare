@@ -14,6 +14,8 @@ AppointmentModel _$AppointmentModelFromJson(Map<String, dynamic> json) =>
       reason: json['reason'] as String?,
       status: $enumDecode(_$AppointmentStatusEnumMap, json['status']),
       appointment: DateTime.parse(json['appointment'] as String),
+      doctorName: json['doctorName'] as String? ?? 'doctor name',
+      clinicName: json['clinicName'] as String? ?? 'clinic name',
     );
 
 Map<String, dynamic> _$AppointmentModelToJson(AppointmentModel instance) =>
@@ -24,6 +26,8 @@ Map<String, dynamic> _$AppointmentModelToJson(AppointmentModel instance) =>
       'reason': instance.reason,
       'status': _$AppointmentStatusEnumMap[instance.status]!,
       'appointment': instance.appointment.toIso8601String(),
+      'doctorName': instance.doctorName,
+      'clinicName': instance.clinicName,
     };
 
 const _$AppointmentStatusEnumMap = {

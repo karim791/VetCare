@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vetcare/core/helpers/spacing.dart';
 import 'package:vetcare/core/views/widgets/main_button.dart';
+
 import 'package:vetcare/features/visits/views/widgets/visits_upper_bar.dart';
 
 import '../../../../core/utils/themes/text_styles.dart';
@@ -22,10 +24,10 @@ class VisitsPage extends StatelessWidget {
               const VisitsUpperBar(),
               verticalSpace(20.h),
               const VisitsTabBar(),
-             const Spacer(),
+              const Spacer(),
               MainButton(
                 buttonHeight: 55.h,
-          
+    
                 buttonText: '＋ Book new appointment',
                 textStyle: AppTextStyles.font20WhiteSemiBold,
                 onPressed: () {},

@@ -255,7 +255,7 @@ class AppointmentCard extends StatelessWidget {
                 padding: EdgeInsets.zero,
               ),
               child: Text(
-                'Get directions',
+                'Get Location',
                 style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600),
               ),
             ),
