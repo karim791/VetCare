@@ -24,6 +24,12 @@ class AppTextStyles {
     color: Colors.black,
     fontWeight: FontWeightHelper.semiBold,
   );
+  static TextStyle font25DarkGreenSemiBold = TextStyle(
+    fontSize: 25.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    letterSpacing: -0.8,
+    color: AppColors.darkGreen,
+  );
   static TextStyle font22DarkGreenBold = TextStyle(
     fontSize: 22.sp,
     color: AppColors.darkGreen,
@@ -54,10 +60,10 @@ class AppTextStyles {
     color: AppColors.deepGreen,
     fontWeight: FontWeightHelper.bold,
   );
-  static TextStyle font16WhiteRegular = TextStyle(
+  static TextStyle font16WhiteSemiBold = TextStyle(
     fontSize: 16.sp,
     color: Colors.white,
-    fontWeight: FontWeightHelper.regular,
+    fontWeight: FontWeightHelper.semiBold,
   );
   static TextStyle font16WhiteMedium = TextStyle(
     fontSize: 16.sp,
@@ -113,5 +119,36 @@ class AppTextStyles {
     fontSize: 12.sp,
     color: AppColors.lightGrey,
     fontWeight: FontWeightHelper.bold,
+  );
+  static TextStyle font12whiteSemiBold = TextStyle(
+    fontSize: 12.sp,
+    color: Colors.white,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+  static TextStyle font13DarkGreenSemiBold = TextStyle(
+    fontSize: 13.sp,
+    color: AppColors.darkGreen,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+  static TextStyle font12DarkGreenSemiBold = TextStyle(
+    fontSize: 12.sp,
+    color: AppColors.darkGreen,
+    fontWeight: FontWeightHelper.semiBold,
+  );
+  static TextStyle font8DeepGreenBold = TextStyle(
+    fontSize: 8.sp,
+    fontWeight: FontWeightHelper.bold,
+    letterSpacing: 1,
+    color: AppColors.deepGreen,
+  );
+  static TextStyle font15DarkGreenSemiBold = TextStyle(
+    fontSize: 15.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: AppColors.darkGreen,
+  );
+  static TextStyle font11LightGreySemiBold = TextStyle(
+    fontSize: 11.sp,
+    fontWeight: FontWeightHelper.semiBold,
+    color: AppColors.lightGrey,
   );
 }

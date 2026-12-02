@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:vetcare/features/visits/views/widgets/appointment_card.dart';
 import 'package:vetcare/features/visits/views/widgets/empty_appointment_widget.dart';
 
+import '../../../../../core/utils/themes/app_colors.dart';
 import '../../../cubit/visits_cubit.dart';
 import '../../../cubit/visits_state.dart';
 
@@ -21,7 +22,7 @@ class CancelledTabBar extends StatelessWidget {
       builder: (context, state) {
         return state.whenOrNull(
               loading: () =>
-                  const Center(child: CircularProgressIndicator.adaptive()),
+                  const Center(child: CircularProgressIndicator(color: AppColors.deepGreen)),
               loaded: (appointments) {
                 if (appointments == null || appointments.isEmpty) {
                   return EmptyAppointmentsWidget(

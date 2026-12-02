@@ -241,7 +241,7 @@ class _SignUpTextFieldsWithButtonState
             },
             child: MainButton(
               buttonText: 'Sign Up',
-              textStyle: AppTextStyles.font16WhiteRegular,
+              textStyle: AppTextStyles.font16WhiteSemiBold,
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   final fullName = fullNameController.text.trim();
