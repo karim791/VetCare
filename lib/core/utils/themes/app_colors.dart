@@ -14,4 +14,7 @@ class AppColors {
   static const Color textFieldBorder = Color(0xFFE6EEEB);
   static const Color lightGreen = Color(0xFFDDF3EE);
   static const Color lightRed = Color(0xFFD85C5C);
+  static const Color bookingBorder = Color(0xFFDFEAE8);
+  static const Color bookingLight = Color(0xFFD9F0EC);
+  
 }

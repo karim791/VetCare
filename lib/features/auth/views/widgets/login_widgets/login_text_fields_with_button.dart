@@ -142,7 +142,7 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
             },
             child: MainButton(
               buttonText: 'Sign In',
-              textStyle: AppTextStyles.font16WhiteRegular,
+              textStyle: AppTextStyles.font16WhiteSemiBold,
               onPressed: () {
                 if (_formKey.currentState!.validate()) {
                   final email = emailController.text.trim();
