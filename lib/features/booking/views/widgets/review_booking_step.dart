@@ -12,6 +12,7 @@ import '../../../../core/utils/themes/app_colors.dart';
 class ReviewBookingStep extends StatelessWidget {
   final BookingServiceModel service;
   final DateTime selectedDate;
+  final String clinicName;
   final String selectedTime;
   final TextEditingController notesController;
   final VoidCallback? onEditPet;
@@ -21,6 +22,7 @@ class ReviewBookingStep extends StatelessWidget {
     required this.service,
     required this.selectedDate,
     required this.selectedTime,
+    required this.clinicName,
     required this.notesController,
     this.onEditPet,
   });
@@ -28,6 +30,7 @@ class ReviewBookingStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formattedDate = DateFormat('EEEE, MMMM d').format(selectedDate);
+  //  List<IconData> icons=[Icons.medical_services_outlined,Icons.verified_user_outlined,Icons.pets_outlined,Icons.help_outline,];
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(18.r),
@@ -64,7 +67,7 @@ class ReviewBookingStep extends StatelessWidget {
                 const Divider(height: 1, color: AppColors.bookingBorder),
 
                 BookingSummaryItem(
-                  icon: service.icon,
+                  icon: Icons.help_outline,
                   title: service.name,
                   subtitle: '${service.duration} minutes',
                 ),

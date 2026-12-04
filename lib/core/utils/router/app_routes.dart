@@ -8,4 +8,5 @@ class AppRoutes {
   static const String inboxPage = '/inbox';
   static const String shopPage = '/shop';
   static const String visitsPage = '/visits';
+  static const String bookingPage = '/booking';
 }
