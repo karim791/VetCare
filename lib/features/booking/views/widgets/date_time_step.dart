@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:vetcare/core/helpers/spacing.dart';
+import 'package:vetcare/core/models/appointment_slot_model.dart';
 import 'package:vetcare/core/utils/themes/text_styles.dart';
 import 'package:vetcare/features/booking/views/widgets/booking_progress_bar.dart';
 import 'package:vetcare/features/booking/views/widgets/booking_time_card.dart';
@@ -10,17 +12,26 @@ import '../../../../core/utils/themes/app_colors.dart';
 
 class DateTimeStep extends StatefulWidget {
   final DateTime selectedDate;
-  final String? selectedTime;
+
+  final List<AppointmentSlotModel> slots;
+  final String? selectedSlotId;
+  final bool isLoading;
+  final String? errorMessage;
 
   final ValueChanged<DateTime> onDateSelected;
-  final ValueChanged<String> onTimeSelected;
+  final ValueChanged<AppointmentSlotModel> onSlotSelected;
+  final VoidCallback onRetry;
 
   const DateTimeStep({
     super.key,
     required this.selectedDate,
-    required this.selectedTime,
+    required this.slots,
+    required this.selectedSlotId,
+    required this.isLoading,
+    required this.errorMessage,
     required this.onDateSelected,
-    required this.onTimeSelected,
+    required this.onSlotSelected,
+    required this.onRetry,
   });
 
   @override
@@ -29,16 +40,6 @@ class DateTimeStep extends StatefulWidget {
 
 class _DateTimeStepState extends State<DateTimeStep> {
   late DateTime focusedDay;
-
-  //TODO:fetch the appointment slots
-  final List<String> availableTimes = [
-    '9:00 AM',
-    '10:30 AM',
-    '11:15 AM',
-    '2:00 PM',
-    '3:30 PM',
-    '4:15 PM',
-  ];
 
   @override
   void initState() {
@@ -58,7 +59,7 @@ class _DateTimeStepState extends State<DateTimeStep> {
           const BookingStepHeader(
             step: 2,
             title: 'Pick a date & time',
-            description: 'Dr. Maya Patel’s next availability.',
+            description: 'Choose an available appointment time.',
           ),
 
           verticalSpace(22.h),
@@ -163,26 +164,49 @@ class _DateTimeStepState extends State<DateTimeStep> {
 
           verticalSpace(14.h),
 
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: availableTimes.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              mainAxisSpacing: 8.h,
-              crossAxisSpacing: 8.w,
-              mainAxisExtent: 38.h,
-            ),
-            itemBuilder: (context, index) {
-              final time = availableTimes[index];
+          if (widget.isLoading)
+            const Center(child: CircularProgressIndicator())
+          else if (widget.errorMessage != null)
+            Center(
+              child: Column(
+                children: [
+                  Text(widget.errorMessage!, textAlign: TextAlign.center),
+                  TextButton(
+                    onPressed: widget.onRetry,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            )
+          else if (widget.slots.isEmpty)
+            const Center(child: Text('No available times for this day.'))
+          else
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: widget.slots.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                mainAxisSpacing: 8.h,
+                crossAxisSpacing: 8.w,
+                mainAxisExtent: 38.h,
+              ),
+              itemBuilder: (context, index) {
+                final slot = widget.slots[index];
 
-              return BookingTimeCard(
-                time: time,
-                isSelected: time == widget.selectedTime,
-                onTap: () => widget.onTimeSelected(time),
-              );
-            },
-          ),
+                final saudiTime = slot.startsAt.toUtc().add(
+                  const Duration(hours: 3),
+                );
+
+                final time = DateFormat('h:mm a', 'en').format(saudiTime);
+
+                return BookingTimeCard(
+                  time: time,
+                  isSelected: slot.id == widget.selectedSlotId,
+                  onTap: () => widget.onSlotSelected(slot),
+                );
+              },
+            ),
         ],
       ),
     );

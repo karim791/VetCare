@@ -10,7 +10,7 @@ class AppointmentSlotModel {
   final String clinicId;
 
   @JsonKey(name: 'doctor_id')
-  final int doctorId;
+  final String doctorId;
 
   @JsonKey(name: 'starts_at')
   final DateTime startsAt;

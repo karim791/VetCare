@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:vetcare/core/models/appointment_slot_model.dart';
 import 'package:vetcare/core/models/clinic_model.dart';
-import 'package:vetcare/core/services/supabase_error_handler/supabase_error_handler.dart';
 import 'package:vetcare/core/services/supabase_error_handler/supabase_error_model.dart';
 import 'package:vetcare/features/booking/models/booking_services_model.dart';
 
@@ -18,13 +18,11 @@ abstract class BookingState with _$BookingState {
     BookingServiceModel? selectedService,
     SupabaseErrorModel? clinicsError,
     SupabaseErrorModel? servicesError,
+    @Default([]) List<AppointmentSlotModel> slots,
+@Default(false) bool slotsLoading,
+DateTime? selectedDate,
+AppointmentSlotModel? selectedSlot,
+SupabaseErrorModel? slotsError,
   }) = _BookingState;
 }
 
-// @freezed
-// class BookingState with _$BookingState {
-//   const factory BookingState.initial() = _Initial;
-//   const factory BookingState.clinicsServicesLoading() = ServicesLoading;
-//   const factory BookingState.clinicsServicesLoaded(List<ClinicModel>? clinics,List<BookingServiceModel>? services) = ServicesLoaded;
-//   const factory BookingState.clinicsServicesFailure(SupabaseErrorHandler error) = ServicesError;
-// }

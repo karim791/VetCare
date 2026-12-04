@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:vetcare/core/helpers/extension.dart';
 import 'package:vetcare/core/helpers/spacing.dart';
 import 'package:vetcare/core/utils/router/app_routes.dart';
 import 'package:vetcare/core/views/widgets/main_button.dart';

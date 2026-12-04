@@ -26,29 +26,4 @@ class BookingServiceModel {
   Map<String, dynamic> toJson() => _$BookingServiceModelToJson(this);
 }
 
-// const bookingServicesItems = [
-//   BookingServiceModel(
-//     name: 'Annual wellness check',
-//     duration: 45,
-//     price: 65,
-//     icon: Icons.medical_services_outlined,
-//   ),
-//   BookingServiceModel(
-//     name: 'Vaccination',
-//     duration: 30,
-//     price: 40,
-//     icon: Icons.verified_user_outlined,
-//   ),
-//   BookingServiceModel(
-//     name: 'Dental consultation',
-//     duration: 30,
-//     price: 55,
-//     icon: Icons.pets_outlined,
-//   ),
-//   BookingServiceModel(
-//     name: 'General concern',
-//     duration: 30,
-//     price: 55,
-//     icon: Icons.help_outline,
-//   ),
-// ];
+

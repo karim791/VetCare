@@ -29,7 +29,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
 
   int currentStep = 0;
 
-  DateTime selectedDate = DateUtils.dateOnly(DateTime.now());
+  late DateTime selectedDate;
   String? selectedTime;
 
   bool get isSuccessPage => currentStep == 3;
@@ -42,35 +42,44 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
     );
   }
 
+  bool canContinue(BookingState state) {
+    final visitSelected =
+        state.selectedClinicId != null &&
+        state.selectedService != null &&
+        !state.clinicsLoading &&
+        !state.servicesLoading &&
+        state.clinicsError == null &&
+        state.servicesError == null;
 
- bool canContinue(BookingState state) {
+    final slotSelected =
+        state.selectedSlot != null &&
+        !state.slotsLoading &&
+        state.slotsError == null;
+
     switch (currentStep) {
       case 0:
-        return state.selectedClinicId != null &&
-            state.selectedService != null &&
-            !state.clinicsLoading &&
-            !state.servicesLoading &&
-            state.clinicsError == null &&
-            state.servicesError == null;
+        return visitSelected;
 
       case 1:
-        return selectedTime != null;
-
       case 2:
-        return state.selectedClinicId != null &&
-            state.selectedService != null &&
-            selectedTime != null &&
-            !state.servicesLoading;
+        return visitSelected && slotSelected;
 
       default:
         return false;
     }
   }
 
-   void nextStep() {
-    final state = context.read<BookingCubit>().state;
+  void nextStep() {
+    final cubit = context.read<BookingCubit>();
 
-    if (!canContinue(state)) return;
+    if (!canContinue(cubit.state)) return;
+
+    if (currentStep == 0) {
+      // Fetch the initially displayed day when entering this step.
+      if (cubit.state.selectedDate == null) {
+        cubit.selectDate(selectedDate);
+      }
+    }
 
     if (currentStep < 2) {
       _pageController.nextPage(
@@ -120,6 +129,13 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
     tabController.jumpToTab(index);
   }
 
+  @override
+  void initState() {
+    super.initState();
+    final saudiNow = DateTime.now().toUtc().add(const Duration(hours: 3));
+
+    selectedDate = DateTime(saudiNow.year, saudiNow.month, saudiNow.day);
+  }
 
   @override
   void dispose() {
@@ -159,93 +175,93 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
               children: [
                 const ChooseVisitStep(),
 
+                BlocBuilder<BookingCubit, BookingState>(
+                  builder: (context, state) {
+                    final cubit = context.read<BookingCubit>();
+                    final slots = state.slots;
+                    return DateTimeStep(
+                      key: ValueKey(state.selectedClinicId),
+                      selectedDate: state.selectedDate ?? selectedDate,
+                      slots: slots,
+                      selectedSlotId: state.selectedSlot?.id,
+                      isLoading: state.slotsLoading,
+                      errorMessage: state.slotsError?.message,
 
-                DateTimeStep(
-                    selectedDate: selectedDate,
-                    selectedTime: selectedTime,
-
-                    onDateSelected: (date) {
-                      setState(() {
+                      onDateSelected: (date) {
                         selectedDate = date;
-                        selectedTime = null;
-                      });
-                    },
+                        cubit.selectDate(date);
+                      },
 
-                    onTimeSelected: (time) {
-                      setState(() {
-                        selectedTime = time;
-                      });
-                    },
-                  ),
+                      onSlotSelected: (slot) {
+                        cubit.selectSlot(slot);
+                      },
 
-                  // STEP 3
-                  BlocBuilder<BookingCubit, BookingState>(
-                    buildWhen: (previous, current) {
-                      return previous.selectedService !=
-                              current.selectedService ||
-                          previous.selectedClinicId !=
-                              current.selectedClinicId ||
-                          previous.clinics != current.clinics;
-                    },
+                      onRetry: () {
+                        cubit.selectDate(state.selectedDate ?? selectedDate);
+                      },
+                    );
+                  },
+                ),
 
-                    builder: (context, state) {
-                      final service = state.selectedService;
+                // STEP 3
+                BlocBuilder<BookingCubit, BookingState>(
+                  buildWhen: (previous, current) {
+                    return previous.selectedService !=
+                            current.selectedService ||
+                        previous.selectedClinicId != current.selectedClinicId ||
+                        previous.clinics != current.clinics;
+                  },
 
-                      if (service == null) {
-                        return const SizedBox.shrink();
-                      }
+                  builder: (context, state) {
+                    final service = state.selectedService;
 
-                      final clinic = state.clinics
-                          .where(
-                            (clinic) =>
-                                clinic.id == state.selectedClinicId,
-                          )
-                          .firstOrNull;
+                    if (service == null) {
+                      return const SizedBox.shrink();
+                    }
 
-                      if (clinic == null) {
-                        return const SizedBox.shrink();
-                      }
+                    final clinic = state.clinics
+                        .where((clinic) => clinic.id == state.selectedClinicId)
+                        .firstOrNull;
 
-                      return ReviewBookingStep(
-                        service: service,
-                        clinicName: clinic.name,
-                        selectedDate: selectedDate,
-                        selectedTime: selectedTime ?? '',
-                        notesController: _notesController,
-                      );
-                    },
-                  ),
+                    if (clinic == null) {
+                      return const SizedBox.shrink();
+                    }
 
+                    return ReviewBookingStep(
+                      service: service,
+                      clinicName: clinic.name,
+                      selectedDate: selectedDate,
+                      selectedTime: selectedTime ?? '',
+                      notesController: _notesController,
+                    );
+                  },
+                ),
 
-               BlocBuilder<BookingCubit, BookingState>(
-                    builder: (context, state) {
-                      final clinic = state.clinics
-                          .where(
-                            (clinic) =>
-                                clinic.id == state.selectedClinicId,
-                          )
-                          .firstOrNull;
+                BlocBuilder<BookingCubit, BookingState>(
+                  builder: (context, state) {
+                    final clinic = state.clinics
+                        .where((clinic) => clinic.id == state.selectedClinicId)
+                        .firstOrNull;
 
-                      return BookingSuccessPage(
-                        petName: 'Milo',
-                        serviceName:
-                            state.selectedService?.name ?? '',
-                            //  TODO : edit the doctor name from cubit
-                        doctorName: 'Dr. Maya Patel',
-                        clinicName: clinic?.name ?? '',
-                        appointmentDate: selectedDate,
-                        appointmentTime: selectedTime ?? '',
+                    return BookingSuccessPage(
+                      petName: 'Milo',
+                      serviceName: state.selectedService?.name ?? '',
+                      //  TODO : edit the doctor name from cubit
+                      doctorName: 'Dr. Maya Patel',
+                      clinicName: clinic?.name ?? '',
+                      appointmentDate: selectedDate,
+                      appointmentTime: selectedTime ?? '',
 
-                        onViewAppointments: () {
-                          navigateToTab(1);
-                        },
+                      onViewAppointments: () {
+                        navigateToTab(1);
+                      },
 
-                        onBackToHome: () {
-                          navigateToTab(0);
-                        },
-                      );
-                    },
-                  ),
+                      onBackToHome: () {
+                        navigateToTab(0);
+                      },
+                    );
+                  },
+                ),
               ],
             ),
           ),
@@ -256,16 +272,21 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
           : SafeArea(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 14.h),
-                child: MainButton(
-                  buttonText: currentStep == 2 ? 'Confirm booking' : 'Continue',
-                  textStyle: AppTextStyles.font16WhiteSemiBold,
-                  backgroundColor: currentStep == 1 && selectedTime == null
-                      ? AppColors.lightGreen
-                      : AppColors.deepGreen,
-                      // TODO : Edit the continue logic to be clickable only when select service (currentStep=0)
-                  onPressed: (currentStep == 1 && selectedTime == null)
-                      ? null
-                      : nextStep,
+                child: BlocBuilder<BookingCubit, BookingState>(
+                  builder: (context, state) {
+                    final enabled = canContinue(state);
+
+                    return MainButton(
+                      buttonText: currentStep == 2
+                          ? 'Confirm booking'
+                          : 'Continue',
+                      textStyle: AppTextStyles.font16WhiteSemiBold,
+                      backgroundColor: enabled
+                          ? AppColors.deepGreen
+                          : AppColors.lightGreen,
+                      onPressed: enabled ? nextStep : null,
+                    );
+                  },
                 ),
               ),
             ),

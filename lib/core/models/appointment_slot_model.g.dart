@@ -11,7 +11,7 @@ AppointmentSlotModel _$AppointmentSlotModelFromJson(
 ) => AppointmentSlotModel(
   id: json['id'] as String,
   clinicId: json['clinic_id'] as String,
-  doctorId: (json['doctor_id'] as num).toInt(),
+  doctorId: json['doctor_id'] as String,
   startsAt: DateTime.parse(json['starts_at'] as String),
   available: json['available'] as bool,
 );

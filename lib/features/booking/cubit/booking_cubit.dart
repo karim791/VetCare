@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:vetcare/core/models/appointment_slot_model.dart';
 import 'package:vetcare/core/services/api_result.dart';
 import 'package:vetcare/features/booking/cubit/booking_state.dart';
 import 'package:vetcare/features/booking/models/booking_services_model.dart';
@@ -11,6 +12,7 @@ class BookingCubit extends Cubit<BookingState> {
   BookingCubit(this._bookingServices) : super(const BookingState());
 
   int _servicesRequestId = 0;
+  int _slotsRequestId = 0;
 
   Future<void> fetchClinics() async {
     if (isClosed || state.clinicsLoading) return;
@@ -42,6 +44,7 @@ class BookingCubit extends Cubit<BookingState> {
     if (isClosed) return;
 
     final requestId = ++_servicesRequestId;
+    _slotsRequestId++;
 
     emit(
       state.copyWith(
@@ -50,6 +53,11 @@ class BookingCubit extends Cubit<BookingState> {
         services: [],
         servicesLoading: true,
         servicesError: null,
+        selectedDate: null,
+        selectedSlot: null,
+        slots: [],
+        slotsLoading: false,
+        slotsError: null,
       ),
     );
 
@@ -59,7 +67,6 @@ class BookingCubit extends Cubit<BookingState> {
 
     result.when(
       success: (services) {
-    debugPrint('services length: ${services.length}');
         emit(
           state.copyWith(
             services: services,
@@ -97,31 +104,54 @@ class BookingCubit extends Cubit<BookingState> {
 
     await selectClinic(clinicId);
   }
+
+  Future<void> selectDate(DateTime selectedDate) async {
+    final clinicId = state.selectedClinicId;
+
+    if (isClosed || clinicId == null) return;
+
+    final requestId = ++_slotsRequestId;
+
+    emit(
+      state.copyWith(
+        selectedDate: selectedDate,
+        selectedSlot: null,
+        slots: [],
+        slotsLoading: true,
+        slotsError: null,
+      ),
+    );
+
+    final result = await _bookingServices.fetchAppointmentSlots(
+      selectedDate: selectedDate,
+      clinicId: clinicId,
+    );
+    debugPrint('selected data: ${selectedDate.toIso8601String()}, clinicId: $clinicId');
+    // Ignore an older response if the user changes the day or clinic.
+    if (isClosed ||
+        requestId != _slotsRequestId ||
+        state.selectedClinicId != clinicId) {
+      return;
+    }
+
+    result.when(
+      success: (slots) {
+        debugPrint('slots length: ${slots.length}');
+        emit(
+          state.copyWith(slots: slots, slotsLoading: false, slotsError: null),
+        );
+      },
+      failure: (error) {
+        emit(state.copyWith(slotsLoading: false, slotsError: error.errorModel));
+      },
+    );
+  }
+
+  void selectSlot(AppointmentSlotModel slot) {
+    if (isClosed || state.slotsLoading || !state.slots.contains(slot)) {
+      return;
+    }
+
+    emit(state.copyWith(selectedSlot: slot));
+  }
 }
-
-// class BookingCubit extends Cubit<BookingState> {
-//   final BookingServices _bookingServices;
-//   BookingCubit(this._bookingServices) : super(BookingState.initial());
-
-//   Future<void> fetchBookingClinicsAndServices() async {
-//     emit(BookingState.clinicsServicesLoading());
-//     final clinicList = await _bookingServices.fetchClinics();
-//     clinicList.when(
-//       success: (clinics) async {
-//         for (var clinic in clinics) {
-//           final clinicServices = await _bookingServices.fetchBookingServices(
-//             clinic.id,
-//           );
-//           clinicServices.when(
-//             success: (services) {
-//               emit(BookingState.clinicsServicesLoaded(clinics, services));
-//             },
-//             failure: (error) =>
-//                 emit(BookingState.clinicsServicesFailure(error)),
-//           );
-//         }
-//       },
-//       failure: (error) => emit(BookingState.clinicsServicesFailure(error)),
-//     );
-//   }
-// }

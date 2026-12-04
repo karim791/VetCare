@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookingState {
 
- List<ClinicModel> get clinics; List<BookingServiceModel> get services; bool get clinicsLoading; bool get servicesLoading; String? get selectedClinicId; BookingServiceModel? get selectedService; SupabaseErrorModel? get clinicsError; SupabaseErrorModel? get servicesError;
+ List<ClinicModel> get clinics; List<BookingServiceModel> get services; bool get clinicsLoading; bool get servicesLoading; String? get selectedClinicId; BookingServiceModel? get selectedService; SupabaseErrorModel? get clinicsError; SupabaseErrorModel? get servicesError; List<AppointmentSlotModel> get slots; bool get slotsLoading; DateTime? get selectedDate; AppointmentSlotModel? get selectedSlot; SupabaseErrorModel? get slotsError;
 /// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $BookingStateCopyWith<BookingState> get copyWith => _$BookingStateCopyWithImpl<B
 @override
 bool operator ==(Object other) {
   final _this = this as BookingState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingState&&const DeepCollectionEquality().equals(other.clinics, _this.clinics)&&const DeepCollectionEquality().equals(other.services, _this.services)&&(identical(other.clinicsLoading, _this.clinicsLoading) || other.clinicsLoading == _this.clinicsLoading)&&(identical(other.servicesLoading, _this.servicesLoading) || other.servicesLoading == _this.servicesLoading)&&(identical(other.selectedClinicId, _this.selectedClinicId) || other.selectedClinicId == _this.selectedClinicId)&&(identical(other.selectedService, _this.selectedService) || other.selectedService == _this.selectedService)&&(identical(other.clinicsError, _this.clinicsError) || other.clinicsError == _this.clinicsError)&&(identical(other.servicesError, _this.servicesError) || other.servicesError == _this.servicesError));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingState&&const DeepCollectionEquality().equals(other.clinics, _this.clinics)&&const DeepCollectionEquality().equals(other.services, _this.services)&&(identical(other.clinicsLoading, _this.clinicsLoading) || other.clinicsLoading == _this.clinicsLoading)&&(identical(other.servicesLoading, _this.servicesLoading) || other.servicesLoading == _this.servicesLoading)&&(identical(other.selectedClinicId, _this.selectedClinicId) || other.selectedClinicId == _this.selectedClinicId)&&(identical(other.selectedService, _this.selectedService) || other.selectedService == _this.selectedService)&&(identical(other.clinicsError, _this.clinicsError) || other.clinicsError == _this.clinicsError)&&(identical(other.servicesError, _this.servicesError) || other.servicesError == _this.servicesError)&&const DeepCollectionEquality().equals(other.slots, _this.slots)&&(identical(other.slotsLoading, _this.slotsLoading) || other.slotsLoading == _this.slotsLoading)&&(identical(other.selectedDate, _this.selectedDate) || other.selectedDate == _this.selectedDate)&&(identical(other.selectedSlot, _this.selectedSlot) || other.selectedSlot == _this.selectedSlot)&&(identical(other.slotsError, _this.slotsError) || other.slotsError == _this.slotsError));
 }
 
 
 @override
 int get hashCode {
   final _this = this as BookingState;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.clinics),const DeepCollectionEquality().hash(_this.services),_this.clinicsLoading,_this.servicesLoading,_this.selectedClinicId,_this.selectedService,_this.clinicsError,_this.servicesError);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.clinics),const DeepCollectionEquality().hash(_this.services),_this.clinicsLoading,_this.servicesLoading,_this.selectedClinicId,_this.selectedService,_this.clinicsError,_this.servicesError,const DeepCollectionEquality().hash(_this.slots),_this.slotsLoading,_this.selectedDate,_this.selectedSlot,_this.slotsError);
 }
 
 @override
 String toString() {
   final _this = this as BookingState;
-  return 'BookingState(clinics: ${_this.clinics}, services: ${_this.services}, clinicsLoading: ${_this.clinicsLoading}, servicesLoading: ${_this.servicesLoading}, selectedClinicId: ${_this.selectedClinicId}, selectedService: ${_this.selectedService}, clinicsError: ${_this.clinicsError}, servicesError: ${_this.servicesError})';
+  return 'BookingState(clinics: ${_this.clinics}, services: ${_this.services}, clinicsLoading: ${_this.clinicsLoading}, servicesLoading: ${_this.servicesLoading}, selectedClinicId: ${_this.selectedClinicId}, selectedService: ${_this.selectedService}, clinicsError: ${_this.clinicsError}, servicesError: ${_this.servicesError}, slots: ${_this.slots}, slotsLoading: ${_this.slotsLoading}, selectedDate: ${_this.selectedDate}, selectedSlot: ${_this.selectedSlot}, slotsError: ${_this.slotsError})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $BookingStateCopyWith<$Res>  {
   factory $BookingStateCopyWith(BookingState value, $Res Function(BookingState) _then) = _$BookingStateCopyWithImpl;
 @useResult
 $Res call({
- List<ClinicModel> clinics, List<BookingServiceModel> services, bool clinicsLoading, bool servicesLoading, String? selectedClinicId, BookingServiceModel? selectedService, SupabaseErrorModel? clinicsError, SupabaseErrorModel? servicesError
+ List<ClinicModel> clinics, List<BookingServiceModel> services, bool clinicsLoading, bool servicesLoading, String? selectedClinicId, BookingServiceModel? selectedService, SupabaseErrorModel? clinicsError, SupabaseErrorModel? servicesError, List<AppointmentSlotModel> slots, bool slotsLoading, DateTime? selectedDate, AppointmentSlotModel? selectedSlot, SupabaseErrorModel? slotsError
 });
 
 
@@ -68,7 +68,7 @@ class _$BookingStateCopyWithImpl<$Res>
 
 /// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? clinics = null,Object? services = null,Object? clinicsLoading = null,Object? servicesLoading = null,Object? selectedClinicId = freezed,Object? selectedService = freezed,Object? clinicsError = freezed,Object? servicesError = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? clinics = null,Object? services = null,Object? clinicsLoading = null,Object? servicesLoading = null,Object? selectedClinicId = freezed,Object? selectedService = freezed,Object? clinicsError = freezed,Object? servicesError = freezed,Object? slots = null,Object? slotsLoading = null,Object? selectedDate = freezed,Object? selectedSlot = freezed,Object? slotsError = freezed,}) {
   return _then(BookingState(
 clinics: null == clinics ? _self.clinics : clinics // ignore: cast_nullable_to_non_nullable
 as List<ClinicModel>,services: null == services ? _self.services : services // ignore: cast_nullable_to_non_nullable
@@ -78,6 +78,11 @@ as bool,selectedClinicId: freezed == selectedClinicId ? _self.selectedClinicId :
 as String?,selectedService: freezed == selectedService ? _self.selectedService : selectedService // ignore: cast_nullable_to_non_nullable
 as BookingServiceModel?,clinicsError: freezed == clinicsError ? _self.clinicsError : clinicsError // ignore: cast_nullable_to_non_nullable
 as SupabaseErrorModel?,servicesError: freezed == servicesError ? _self.servicesError : servicesError // ignore: cast_nullable_to_non_nullable
+as SupabaseErrorModel?,slots: null == slots ? _self.slots : slots // ignore: cast_nullable_to_non_nullable
+as List<AppointmentSlotModel>,slotsLoading: null == slotsLoading ? _self.slotsLoading : slotsLoading // ignore: cast_nullable_to_non_nullable
+as bool,selectedDate: freezed == selectedDate ? _self.selectedDate : selectedDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,selectedSlot: freezed == selectedSlot ? _self.selectedSlot : selectedSlot // ignore: cast_nullable_to_non_nullable
+as AppointmentSlotModel?,slotsError: freezed == slotsError ? _self.slotsError : slotsError // ignore: cast_nullable_to_non_nullable
 as SupabaseErrorModel?,
   ));
 }
@@ -163,10 +168,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ClinicModel> clinics,  List<BookingServiceModel> services,  bool clinicsLoading,  bool servicesLoading,  String? selectedClinicId,  BookingServiceModel? selectedService,  SupabaseErrorModel? clinicsError,  SupabaseErrorModel? servicesError)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ClinicModel> clinics,  List<BookingServiceModel> services,  bool clinicsLoading,  bool servicesLoading,  String? selectedClinicId,  BookingServiceModel? selectedService,  SupabaseErrorModel? clinicsError,  SupabaseErrorModel? servicesError,  List<AppointmentSlotModel> slots,  bool slotsLoading,  DateTime? selectedDate,  AppointmentSlotModel? selectedSlot,  SupabaseErrorModel? slotsError)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BookingState() when $default != null:
-return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.servicesLoading,_that.selectedClinicId,_that.selectedService,_that.clinicsError,_that.servicesError);case _:
+return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.servicesLoading,_that.selectedClinicId,_that.selectedService,_that.clinicsError,_that.servicesError,_that.slots,_that.slotsLoading,_that.selectedDate,_that.selectedSlot,_that.slotsError);case _:
   return orElse();
 
 }
@@ -184,10 +189,10 @@ return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.services
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ClinicModel> clinics,  List<BookingServiceModel> services,  bool clinicsLoading,  bool servicesLoading,  String? selectedClinicId,  BookingServiceModel? selectedService,  SupabaseErrorModel? clinicsError,  SupabaseErrorModel? servicesError)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ClinicModel> clinics,  List<BookingServiceModel> services,  bool clinicsLoading,  bool servicesLoading,  String? selectedClinicId,  BookingServiceModel? selectedService,  SupabaseErrorModel? clinicsError,  SupabaseErrorModel? servicesError,  List<AppointmentSlotModel> slots,  bool slotsLoading,  DateTime? selectedDate,  AppointmentSlotModel? selectedSlot,  SupabaseErrorModel? slotsError)  $default,) {final _that = this;
 switch (_that) {
 case _BookingState():
-return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.servicesLoading,_that.selectedClinicId,_that.selectedService,_that.clinicsError,_that.servicesError);case _:
+return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.servicesLoading,_that.selectedClinicId,_that.selectedService,_that.clinicsError,_that.servicesError,_that.slots,_that.slotsLoading,_that.selectedDate,_that.selectedSlot,_that.slotsError);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +209,10 @@ return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.services
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ClinicModel> clinics,  List<BookingServiceModel> services,  bool clinicsLoading,  bool servicesLoading,  String? selectedClinicId,  BookingServiceModel? selectedService,  SupabaseErrorModel? clinicsError,  SupabaseErrorModel? servicesError)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ClinicModel> clinics,  List<BookingServiceModel> services,  bool clinicsLoading,  bool servicesLoading,  String? selectedClinicId,  BookingServiceModel? selectedService,  SupabaseErrorModel? clinicsError,  SupabaseErrorModel? servicesError,  List<AppointmentSlotModel> slots,  bool slotsLoading,  DateTime? selectedDate,  AppointmentSlotModel? selectedSlot,  SupabaseErrorModel? slotsError)?  $default,) {final _that = this;
 switch (_that) {
 case _BookingState() when $default != null:
-return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.servicesLoading,_that.selectedClinicId,_that.selectedService,_that.clinicsError,_that.servicesError);case _:
+return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.servicesLoading,_that.selectedClinicId,_that.selectedService,_that.clinicsError,_that.servicesError,_that.slots,_that.slotsLoading,_that.selectedDate,_that.selectedSlot,_that.slotsError);case _:
   return null;
 
 }
@@ -219,7 +224,7 @@ return $default(_that.clinics,_that.services,_that.clinicsLoading,_that.services
 
 
 class _BookingState implements BookingState {
-  const _BookingState({ List<ClinicModel> clinics = const [],  List<BookingServiceModel> services = const [], this.clinicsLoading = false, this.servicesLoading = false, this.selectedClinicId, this.selectedService, this.clinicsError, this.servicesError}): _clinics = clinics,_services = services;
+  const _BookingState({ List<ClinicModel> clinics = const [],  List<BookingServiceModel> services = const [], this.clinicsLoading = false, this.servicesLoading = false, this.selectedClinicId, this.selectedService, this.clinicsError, this.servicesError,  List<AppointmentSlotModel> slots = const [], this.slotsLoading = false, this.selectedDate, this.selectedSlot, this.slotsError}): _clinics = clinics,_services = services,_slots = slots;
   
 
  final  List<ClinicModel> _clinics;
@@ -242,6 +247,17 @@ class _BookingState implements BookingState {
 @override final  BookingServiceModel? selectedService;
 @override final  SupabaseErrorModel? clinicsError;
 @override final  SupabaseErrorModel? servicesError;
+ final  List<AppointmentSlotModel> _slots;
+@override@JsonKey() List<AppointmentSlotModel> get slots {
+  if (_slots is EqualUnmodifiableListView) return _slots;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_slots);
+}
+
+@override@JsonKey() final  bool slotsLoading;
+@override final  DateTime? selectedDate;
+@override final  AppointmentSlotModel? selectedSlot;
+@override final  SupabaseErrorModel? slotsError;
 
 /// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
@@ -253,18 +269,18 @@ _$BookingStateCopyWith<_BookingState> get copyWith => __$BookingStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingState&&const DeepCollectionEquality().equals(other.clinics, _clinics)&&const DeepCollectionEquality().equals(other.services, _services)&&(identical(other.clinicsLoading, clinicsLoading) || other.clinicsLoading == clinicsLoading)&&(identical(other.servicesLoading, servicesLoading) || other.servicesLoading == servicesLoading)&&(identical(other.selectedClinicId, selectedClinicId) || other.selectedClinicId == selectedClinicId)&&(identical(other.selectedService, selectedService) || other.selectedService == selectedService)&&(identical(other.clinicsError, clinicsError) || other.clinicsError == clinicsError)&&(identical(other.servicesError, servicesError) || other.servicesError == servicesError));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingState&&const DeepCollectionEquality().equals(other.clinics, _clinics)&&const DeepCollectionEquality().equals(other.services, _services)&&(identical(other.clinicsLoading, clinicsLoading) || other.clinicsLoading == clinicsLoading)&&(identical(other.servicesLoading, servicesLoading) || other.servicesLoading == servicesLoading)&&(identical(other.selectedClinicId, selectedClinicId) || other.selectedClinicId == selectedClinicId)&&(identical(other.selectedService, selectedService) || other.selectedService == selectedService)&&(identical(other.clinicsError, clinicsError) || other.clinicsError == clinicsError)&&(identical(other.servicesError, servicesError) || other.servicesError == servicesError)&&const DeepCollectionEquality().equals(other.slots, _slots)&&(identical(other.slotsLoading, slotsLoading) || other.slotsLoading == slotsLoading)&&(identical(other.selectedDate, selectedDate) || other.selectedDate == selectedDate)&&(identical(other.selectedSlot, selectedSlot) || other.selectedSlot == selectedSlot)&&(identical(other.slotsError, slotsError) || other.slotsError == slotsError));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_clinics),const DeepCollectionEquality().hash(_services),clinicsLoading,servicesLoading,selectedClinicId,selectedService,clinicsError,servicesError);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_clinics),const DeepCollectionEquality().hash(_services),clinicsLoading,servicesLoading,selectedClinicId,selectedService,clinicsError,servicesError,const DeepCollectionEquality().hash(_slots),slotsLoading,selectedDate,selectedSlot,slotsError);
 }
 
 @override
 String toString() {
-    return 'BookingState(clinics: $clinics, services: $services, clinicsLoading: $clinicsLoading, servicesLoading: $servicesLoading, selectedClinicId: $selectedClinicId, selectedService: $selectedService, clinicsError: $clinicsError, servicesError: $servicesError)';
+    return 'BookingState(clinics: $clinics, services: $services, clinicsLoading: $clinicsLoading, servicesLoading: $servicesLoading, selectedClinicId: $selectedClinicId, selectedService: $selectedService, clinicsError: $clinicsError, servicesError: $servicesError, slots: $slots, slotsLoading: $slotsLoading, selectedDate: $selectedDate, selectedSlot: $selectedSlot, slotsError: $slotsError)';
 }
 
 
@@ -275,7 +291,7 @@ abstract mixin class _$BookingStateCopyWith<$Res> implements $BookingStateCopyWi
   factory _$BookingStateCopyWith(_BookingState value, $Res Function(_BookingState) _then) = __$BookingStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<ClinicModel> clinics, List<BookingServiceModel> services, bool clinicsLoading, bool servicesLoading, String? selectedClinicId, BookingServiceModel? selectedService, SupabaseErrorModel? clinicsError, SupabaseErrorModel? servicesError
+ List<ClinicModel> clinics, List<BookingServiceModel> services, bool clinicsLoading, bool servicesLoading, String? selectedClinicId, BookingServiceModel? selectedService, SupabaseErrorModel? clinicsError, SupabaseErrorModel? servicesError, List<AppointmentSlotModel> slots, bool slotsLoading, DateTime? selectedDate, AppointmentSlotModel? selectedSlot, SupabaseErrorModel? slotsError
 });
 
 
@@ -292,7 +308,7 @@ class __$BookingStateCopyWithImpl<$Res>
 
 /// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? clinics = null,Object? services = null,Object? clinicsLoading = null,Object? servicesLoading = null,Object? selectedClinicId = freezed,Object? selectedService = freezed,Object? clinicsError = freezed,Object? servicesError = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? clinics = null,Object? services = null,Object? clinicsLoading = null,Object? servicesLoading = null,Object? selectedClinicId = freezed,Object? selectedService = freezed,Object? clinicsError = freezed,Object? servicesError = freezed,Object? slots = null,Object? slotsLoading = null,Object? selectedDate = freezed,Object? selectedSlot = freezed,Object? slotsError = freezed,}) {
   return _then(_BookingState(
 clinics: null == clinics ? _self._clinics : clinics // ignore: cast_nullable_to_non_nullable
 as List<ClinicModel>,services: null == services ? _self._services : services // ignore: cast_nullable_to_non_nullable
@@ -302,6 +318,11 @@ as bool,selectedClinicId: freezed == selectedClinicId ? _self.selectedClinicId :
 as String?,selectedService: freezed == selectedService ? _self.selectedService : selectedService // ignore: cast_nullable_to_non_nullable
 as BookingServiceModel?,clinicsError: freezed == clinicsError ? _self.clinicsError : clinicsError // ignore: cast_nullable_to_non_nullable
 as SupabaseErrorModel?,servicesError: freezed == servicesError ? _self.servicesError : servicesError // ignore: cast_nullable_to_non_nullable
+as SupabaseErrorModel?,slots: null == slots ? _self._slots : slots // ignore: cast_nullable_to_non_nullable
+as List<AppointmentSlotModel>,slotsLoading: null == slotsLoading ? _self.slotsLoading : slotsLoading // ignore: cast_nullable_to_non_nullable
+as bool,selectedDate: freezed == selectedDate ? _self.selectedDate : selectedDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,selectedSlot: freezed == selectedSlot ? _self.selectedSlot : selectedSlot // ignore: cast_nullable_to_non_nullable
+as AppointmentSlotModel?,slotsError: freezed == slotsError ? _self.slotsError : slotsError // ignore: cast_nullable_to_non_nullable
 as SupabaseErrorModel?,
   ));
 }
