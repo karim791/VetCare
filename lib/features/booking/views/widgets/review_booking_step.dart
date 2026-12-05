@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -14,6 +15,11 @@ class ReviewBookingStep extends StatelessWidget {
   final DateTime selectedDate;
   final String clinicName;
   final String selectedTime;
+  final String petName;
+  final String petAge;
+  final String petSpecies;
+  final String petImage;
+  final String doctorName;
   final TextEditingController notesController;
   final VoidCallback? onEditPet;
 
@@ -24,13 +30,18 @@ class ReviewBookingStep extends StatelessWidget {
     required this.selectedTime,
     required this.clinicName,
     required this.notesController,
+    required this.petName,
+    required this.petImage,
+    required this.petAge,
+    required this.petSpecies,
+    required this.doctorName,
     this.onEditPet,
   });
 
   @override
   Widget build(BuildContext context) {
     final formattedDate = DateFormat('EEEE, MMMM d').format(selectedDate);
-  //  List<IconData> icons=[Icons.medical_services_outlined,Icons.verified_user_outlined,Icons.pets_outlined,Icons.help_outline,];
+    //  List<IconData> icons=[Icons.medical_services_outlined,Icons.verified_user_outlined,Icons.pets_outlined,Icons.help_outline,];
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(18.r),
@@ -74,10 +85,10 @@ class ReviewBookingStep extends StatelessWidget {
 
                 const Divider(height: 1, color: AppColors.bookingBorder),
 
-                const BookingSummaryItem(
+                 BookingSummaryItem(
                   icon: Icons.local_hospital_outlined,
-                  title: 'Greenfield Veterinary',
-                  subtitle: 'Dr. Maya Patel',
+                  title: clinicName,
+                  subtitle: doctorName,
                 ),
               ],
             ),
@@ -151,12 +162,12 @@ class ReviewBookingStep extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12.r),
-            child: Image.asset(
-              'assets/images/milo.jpg',
+            child: CachedNetworkImage(
+              imageUrl: petImage,
               width: 52.w,
               height: 52.w,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) {
+              errorWidget: (_, _, _) {
                 return SizedBox(
                   width: 52.w,
                   height: 52.w,
@@ -166,7 +177,7 @@ class ReviewBookingStep extends StatelessWidget {
             ),
           ),
 
-          SizedBox(width: 10.w),
+          horizontalSpace(10.w),
 
           Expanded(
             child: Column(
@@ -179,12 +190,12 @@ class ReviewBookingStep extends StatelessWidget {
 
                 verticalSpace(5.h),
 
-                Text('Milo', style: AppTextStyles.font15DarkGreenSemiBold),
+                Text(petName, style: AppTextStyles.font15DarkGreenSemiBold),
 
                 verticalSpace(4.h),
 
                 Text(
-                  'Golden Retriever · 3 yrs',
+                  '$petSpecies . $petAge',
                   style: TextStyle(fontSize: 10.sp, color: AppColors.lightGrey),
                 ),
               ],

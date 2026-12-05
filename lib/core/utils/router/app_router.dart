@@ -41,7 +41,7 @@ class AppRouter {
       case AppRoutes.bookingPage:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (context) => getIt<BookingCubit>()..fetchClinics(),
+            create: (context) => getIt<BookingCubit>()..fetchpets()..fetchClinics(),
             child: const BookAppointmentPage(),
           ),
         );

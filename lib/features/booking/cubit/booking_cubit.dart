@@ -13,7 +13,54 @@ class BookingCubit extends Cubit<BookingState> {
 
   int _servicesRequestId = 0;
   int _slotsRequestId = 0;
+  int _doctorRequestId = 0;
 
+  /// ========================================================================================================================
+  /// Pets Selection
+  /// ========================================================================================================================
+  Future<void> fetchpets() async {
+    if (isClosed || state.petsLoading) return;
+
+    emit(state.copyWith(petsLoading: true, petsError: null));
+
+    final result = await _bookingServices.fetchpets();
+
+    if (isClosed) return;
+
+    result.when(
+      success: (pets) {
+        final selectedPetExists = pets.any(
+          (pet) => pet.id == state.selectedPetId,
+        );
+
+        emit(
+          state.copyWith(
+            pets: pets,
+            petsLoading: false,
+            petsError: null,
+            selectedPetId: selectedPetExists ? state.selectedPetId : null,
+          ),
+        );
+      },
+      failure: (error) {
+        emit(state.copyWith(petsLoading: false, petsError: error.errorModel));
+      },
+    );
+  }
+
+  void selectPet(String petId) {
+    if (isClosed || state.petsLoading) return;
+
+    final petExists = state.pets.any((pet) => pet.id == petId);
+
+    if (!petExists) return;
+
+    emit(state.copyWith(selectedPetId: petId));
+  }
+
+  /// =========================================================================================================================
+  ///  Clinics Selection
+  /// =========================================================================================================================
   Future<void> fetchClinics() async {
     if (isClosed || state.clinicsLoading) return;
     emit(state.copyWith(clinicsLoading: true, clinicsError: null));
@@ -58,6 +105,9 @@ class BookingCubit extends Cubit<BookingState> {
         slots: [],
         slotsLoading: false,
         slotsError: null,
+        selectedDoctor: null,
+        doctorLoading: false,
+        doctorError: null,
       ),
     );
 
@@ -86,6 +136,9 @@ class BookingCubit extends Cubit<BookingState> {
     );
   }
 
+  /// =========================================================================================================================
+  ///  Service Selection
+  /// =========================================================================================================================
   void selectService(BookingServiceModel service) {
     if (isClosed ||
         state.servicesLoading ||
@@ -105,6 +158,10 @@ class BookingCubit extends Cubit<BookingState> {
     await selectClinic(clinicId);
   }
 
+  /// =========================================================================================================================
+  ///  Date Selection
+  /// =========================================================================================================================
+
   Future<void> selectDate(DateTime selectedDate) async {
     final clinicId = state.selectedClinicId;
 
@@ -115,10 +172,13 @@ class BookingCubit extends Cubit<BookingState> {
     emit(
       state.copyWith(
         selectedDate: selectedDate,
-        selectedSlot: null,
         slots: [],
         slotsLoading: true,
         slotsError: null,
+        selectedSlot: null,
+        selectedDoctor: null,
+        doctorLoading: false,
+        doctorError: null,
       ),
     );
 
@@ -126,7 +186,9 @@ class BookingCubit extends Cubit<BookingState> {
       selectedDate: selectedDate,
       clinicId: clinicId,
     );
-    debugPrint('selected data: ${selectedDate.toIso8601String()}, clinicId: $clinicId');
+    debugPrint(
+      'selected data: ${selectedDate.toIso8601String()}, clinicId: $clinicId',
+    );
     // Ignore an older response if the user changes the day or clinic.
     if (isClosed ||
         requestId != _slotsRequestId ||
@@ -147,11 +209,75 @@ class BookingCubit extends Cubit<BookingState> {
     );
   }
 
-  void selectSlot(AppointmentSlotModel slot) {
+  /// =========================================================================================================================
+  ///  Slot Selection
+  /// =========================================================================================================================
+  Future<void> selectSlot(AppointmentSlotModel slot) async {
     if (isClosed || state.slotsLoading || !state.slots.contains(slot)) {
       return;
     }
 
-    emit(state.copyWith(selectedSlot: slot));
+    // Invalidate any previous doctor request.
+    _doctorRequestId++;
+
+    emit(
+      state.copyWith(
+        selectedSlot: slot,
+        selectedDoctor: null,
+        doctorLoading: false,
+        doctorError: null,
+      ),
+    );
+
+    final doctorId = slot.doctorId;
+
+    await fetchdoctorbyId(doctorId);
+  }
+
+  /// =========================================================================================================================
+  ///  Doctor info
+  /// =========================================================================================================================
+
+  Future<void> fetchdoctorbyId(String doctorId) async {
+    if (isClosed) return;
+
+    final slot = state.selectedSlot;
+
+    if (slot == null || slot.doctorId != doctorId) return;
+
+    final requestId = ++_doctorRequestId;
+
+    emit(
+      state.copyWith(
+        selectedDoctor: null,
+        doctorLoading: true,
+        doctorError: null,
+      ),
+    );
+
+    final result = await _bookingServices.fetchdoctorbyId(doctorId);
+
+    if (isClosed ||
+        requestId != _doctorRequestId ||
+        state.selectedSlot?.id != slot.id) {
+      return;
+    }
+
+    result.when(
+      success: (doctor) {
+        emit(
+          state.copyWith(
+            selectedDoctor: doctor,
+            doctorLoading: false,
+            doctorError: null,
+          ),
+        );
+      },
+      failure: (error) {
+        emit(
+          state.copyWith(doctorLoading: false, doctorError: error.errorModel),
+        );
+      },
+    );
   }
 }

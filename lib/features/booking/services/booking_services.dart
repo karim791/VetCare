@@ -1,9 +1,11 @@
 import 'package:vetcare/core/models/appointment_slot_model.dart';
 import 'package:vetcare/core/models/clinic_model.dart';
+import 'package:vetcare/core/models/pet_model.dart';
 import 'package:vetcare/core/services/api_result.dart';
 import 'package:vetcare/core/services/supabase_database_services.dart';
 import 'package:vetcare/features/booking/models/booking_services_model.dart';
 
+import '../../../core/models/doctor_model.dart';
 import '../../../core/services/supabase_error_handler/supabase_error_handler.dart';
 
 abstract class BookingServices {
@@ -11,7 +13,12 @@ abstract class BookingServices {
   Future<ApiResult<List<BookingServiceModel>>> fetchBookingServices(
     String clinicId,
   );
-  Future<ApiResult<List<AppointmentSlotModel>>> fetchAppointmentSlots({required DateTime selectedDate,required String clinicId});
+  Future<ApiResult<List<AppointmentSlotModel>>> fetchAppointmentSlots({
+    required DateTime selectedDate,
+    required String clinicId,
+  });
+  Future<ApiResult<List<PetModel>>> fetchpets();
+  Future<ApiResult<DoctorModel>> fetchdoctorbyId(String doctorId);
 }
 
 class BookingServicesImpl implements BookingServices {
@@ -49,37 +56,72 @@ class BookingServicesImpl implements BookingServices {
       return ApiResult.failure(SupabaseErrorHandler.handle(error, stackTrace));
     }
   }
-  
 
- @override
-Future<ApiResult<List<AppointmentSlotModel>>> fetchAppointmentSlots({
-  required DateTime selectedDate,
-  required String clinicId,
-}) async {
+  @override
+  Future<ApiResult<List<AppointmentSlotModel>>> fetchAppointmentSlots({
+    required DateTime selectedDate,
+    required String clinicId,
+  }) async {
+    try {
+      // Midnight in Saudi Arabia = previous day at 21:00 UTC.
+      final startUtc = DateTime.utc(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day,
+      ).subtract(const Duration(hours: 3));
+
+      final endUtc = startUtc.add(const Duration(days: 1));
+
+      final response = await supabaseDatabaseServices
+          .fetchRows<AppointmentSlotModel>(
+            table: 'appointment_slots',
+            builder: (data, id) => AppointmentSlotModel.fromJson(data),
+            filter: (query) => query
+                .eq('clinic_id', clinicId)
+                .eq('available', true)
+                .gte('starts_at', startUtc.toIso8601String())
+                .lt('starts_at', endUtc.toIso8601String())
+                .gt('starts_at', DateTime.now().toUtc().toIso8601String()),
+            sort: (a, b) => a.startsAt.compareTo(b.startsAt),
+          );
+
+      return ApiResult.success(response);
+    } catch (error, stackTrace) {
+      return ApiResult.failure(SupabaseErrorHandler.handle(error, stackTrace));
+    }
+  }
+
+  @override
+Future<ApiResult<List<PetModel>>> fetchpets() async {
   try {
-    // Midnight in Saudi Arabia = previous day at 21:00 UTC.
-    final startUtc = DateTime.utc(
-      selectedDate.year,
-      selectedDate.month,
-      selectedDate.day,
-    ).subtract(const Duration(hours: 3));
-
-    final endUtc = startUtc.add(const Duration(days: 1));
-
-    final response =
-        await supabaseDatabaseServices.fetchRows<AppointmentSlotModel>(
-      table: 'appointment_slots',
-      builder: (data, id) => AppointmentSlotModel.fromJson(data),
-      filter: (query) => query
-          .eq('clinic_id', clinicId)
-          .eq('available', true)
-          .gte('starts_at', startUtc.toIso8601String())
-          .lt('starts_at', endUtc.toIso8601String())
-          .gt('starts_at', DateTime.now().toUtc().toIso8601String()),
-      sort: (a, b) => a.startsAt.compareTo(b.startsAt),
+    final pets =
+        await supabaseDatabaseServices.fetchRows<PetModel>(
+      table: 'pets',
+      builder: (data, id) => PetModel.fromJson(data),
     );
 
-    return ApiResult.success(response);
+    return ApiResult.success(pets);
+  } catch (error, stackTrace) {
+    return ApiResult.failure(
+      SupabaseErrorHandler.handle(error, stackTrace),
+    );
+  }
+}
+
+@override
+Future<ApiResult<DoctorModel>> fetchdoctorbyId(
+  String doctorId,
+) async {
+  try {
+    final doctor =
+        await supabaseDatabaseServices.fetchRow<DoctorModel>(
+      table: 'doctors',
+      primaryKey: 'id',
+      id: doctorId,
+      builder: (data, id) => DoctorModel.fromJson(data),
+    );
+
+    return ApiResult.success(doctor);
   } catch (error, stackTrace) {
     return ApiResult.failure(
       SupabaseErrorHandler.handle(error, stackTrace),

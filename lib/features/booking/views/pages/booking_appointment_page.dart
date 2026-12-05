@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:vetcare/core/helpers/extension.dart';
 import 'package:vetcare/core/utils/themes/app_colors.dart';
@@ -44,6 +45,9 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
 
   bool canContinue(BookingState state) {
     final visitSelected =
+        state.selectedPetId != null &&
+        !state.petsLoading &&
+        state.petsError == null &&
         state.selectedClinicId != null &&
         state.selectedService != null &&
         !state.clinicsLoading &&
@@ -62,7 +66,11 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
 
       case 1:
       case 2:
-        return visitSelected && slotSelected;
+      return visitSelected &&
+    slotSelected &&
+    !state.doctorLoading &&
+    state.doctorError == null &&
+    state.selectedDoctor != null;
 
       default:
         return false;
@@ -115,6 +123,8 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
       'date': selectedDate.toIso8601String(),
       'time': selectedTime,
       'notes': _notesController.text.trim(),
+      'pet_id': state.selectedPetId!,
+      'slot_id': state.selectedSlot!.id,
     };
 
     debugPrint(bookingData.toString());
@@ -214,25 +224,41 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
 
                   builder: (context, state) {
                     final service = state.selectedService;
-
-                    if (service == null) {
-                      return const SizedBox.shrink();
-                    }
-
+                    final slot = state.selectedSlot;
                     final clinic = state.clinics
                         .where((clinic) => clinic.id == state.selectedClinicId)
                         .firstOrNull;
-
-                    if (clinic == null) {
-                      return const SizedBox.shrink();
+                    final pet = state.pets
+                        .where((pet) => pet.id == state.selectedPetId)
+                        .firstOrNull;
+                    if (service == null || clinic == null || slot == null) {
+                      return const Center(
+                        child: Text(
+                          'Please select a clinic, service, and appointment time.',
+                        ),
+                      );
                     }
-
+                    // Match the Saudi time zone used in the booking calendar.
+                    final appointmentDate = slot.startsAt.toUtc().add(
+                      const Duration(hours: 3),
+                    );
+                    final appointmentTime = DateFormat(
+                      'h:mm a',
+                      'en',
+                    ).format(appointmentDate);
+                    final doctor=state.selectedDoctor;
                     return ReviewBookingStep(
                       service: service,
                       clinicName: clinic.name,
-                      selectedDate: selectedDate,
-                      selectedTime: selectedTime ?? '',
+                      selectedDate: appointmentDate,
+                      selectedTime: appointmentTime,
                       notesController: _notesController,
+                      petName: pet!.name,
+                      petSpecies: pet.breed ?? 'Not Provided',
+                      petAge:
+                          '${pet.age} ${pet.age == '1' ? 'year' : 'years'} old',
+                      petImage: pet.image??'',
+                      doctorName:doctor?.name ??'Clinic\'s Doctor',
                     );
                   },
                 ),
@@ -242,12 +268,14 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                     final clinic = state.clinics
                         .where((clinic) => clinic.id == state.selectedClinicId)
                         .firstOrNull;
-
+                    final pet = state.pets
+                        .where((pet) => pet.id == state.selectedPetId)
+                        .firstOrNull;
+                    final doctor=state.selectedDoctor;
                     return BookingSuccessPage(
-                      petName: 'Milo',
+                      petName: pet!.name,
                       serviceName: state.selectedService?.name ?? '',
-                      //  TODO : edit the doctor name from cubit
-                      doctorName: 'Dr. Maya Patel',
+                      doctorName: doctor?.name??'Clinic\'s Doctor',
                       clinicName: clinic?.name ?? '',
                       appointmentDate: selectedDate,
                       appointmentTime: selectedTime ?? '',
