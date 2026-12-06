@@ -5,6 +5,8 @@ import 'package:vetcare/core/utils/router/app_routes.dart';
 import 'package:vetcare/core/views/pages/bottom_nav_bar.dart';
 import 'package:vetcare/features/auth/cubit/auth_cubit.dart';
 import 'package:vetcare/features/auth/views/pages/sign_up_page.dart';
+import 'package:vetcare/features/booking/cubit/booking_cubit.dart';
+import 'package:vetcare/features/booking/views/pages/booking_appointment_page.dart';
 import 'package:vetcare/features/home/views/pages/home_page.dart';
 import 'package:vetcare/features/inbox/views/pages/inbox_page.dart';
 import 'package:vetcare/features/auth/views/pages/login_page.dart';
@@ -33,10 +35,15 @@ class AppRouter {
           ),
         );
       case AppRoutes.bottomNav:
-        return MaterialPageRoute(builder: (_) => BottomNavBar());
+        return MaterialPageRoute(builder: (_) => const BottomNavBar());
       case AppRoutes.homePage:
+        return MaterialPageRoute(builder: (_) => const HomePage());
+      case AppRoutes.bookingPage:
         return MaterialPageRoute(
-          builder: (_) => const HomePage(),
+          builder: (_) => BlocProvider(
+            create: (context) => getIt<BookingCubit>()..fetchpets()..fetchClinics(),
+            child: const BookAppointmentPage(),
+          ),
         );
       case AppRoutes.profilePage:
         return MaterialPageRoute(builder: (_) => ProfilePage());

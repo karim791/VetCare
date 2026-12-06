@@ -13,7 +13,11 @@ AppointmentModel _$AppointmentModelFromJson(Map<String, dynamic> json) =>
       slotId: json['slot_id'] as String,
       reason: json['reason'] as String?,
       status: $enumDecode(_$AppointmentStatusEnumMap, json['status']),
-      appointment: DateTime.parse(json['appointment'] as String),
+      slot: json['appointment_slots'] == null
+          ? null
+          : AppointmentSlotModel.fromJson(
+              json['appointment_slots'] as Map<String, dynamic>,
+            ),
       doctorName: json['doctorName'] as String? ?? 'doctor name',
       clinicName: json['clinicName'] as String? ?? 'clinic name',
     );
@@ -25,7 +29,6 @@ Map<String, dynamic> _$AppointmentModelToJson(AppointmentModel instance) =>
       'slot_id': instance.slotId,
       'reason': instance.reason,
       'status': _$AppointmentStatusEnumMap[instance.status]!,
-      'appointment': instance.appointment.toIso8601String(),
       'doctorName': instance.doctorName,
       'clinicName': instance.clinicName,
     };

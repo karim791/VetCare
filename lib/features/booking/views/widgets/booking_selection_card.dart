@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vetcare/core/helpers/spacing.dart';
@@ -44,12 +45,12 @@ class BookingSelectionCard extends StatelessWidget {
               if (imagePath != null)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.r),
-                  child: Image.asset(
-                    imagePath!,
+                  child: CachedNetworkImage(
+                   imageUrl:  imagePath!,
                     width: 54.w,
                     height: 54.w,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) {
+                    errorWidget: (_, _, _) {
                       return Container(
                         width: 54.w,
                         height: 54.w,

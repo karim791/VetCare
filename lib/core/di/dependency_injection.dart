@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vetcare/core/services/supabase_database_services.dart';
 import 'package:vetcare/features/auth/cubit/auth_cubit.dart';
 import 'package:vetcare/features/auth/services/auth_services.dart';
+import 'package:vetcare/features/booking/cubit/booking_cubit.dart';
+import 'package:vetcare/features/booking/services/booking_services.dart';
 import 'package:vetcare/features/home/cubit/home_cubit.dart';
 import 'package:vetcare/features/home/services/home_services.dart';
 import 'package:vetcare/features/visits/cubit/visits_cubit.dart';
@@ -16,9 +18,9 @@ void setupGetIt(SupabaseClient supabaseClient) {
   getIt.registerLazySingleton<PersistentTabController>(
     () => PersistentTabController(initialIndex: 0),
   );
+
   // Supabase Client
   getIt.registerSingleton<SupabaseClient>(supabaseClient);
-
   // Database Services
   getIt.registerLazySingleton<SupabaseDatabaseServices>(
     () => SupabaseDatabaseServices(supabaseClient: getIt<SupabaseClient>()),
@@ -31,7 +33,6 @@ void setupGetIt(SupabaseClient supabaseClient) {
       supabaseDatabaseServices: getIt<SupabaseDatabaseServices>(),
     ),
   );
-
   // Authentication Cubit
   getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt<AuthServices>()));
 
@@ -42,7 +43,6 @@ void setupGetIt(SupabaseClient supabaseClient) {
       supabaseDatabaseServices: getIt<SupabaseDatabaseServices>(),
     ),
   );
-
   // Home Cubit
   getIt.registerFactory<HomeCubit>(() => HomeCubit(getIt<HomeServices>()));
 
@@ -52,7 +52,20 @@ void setupGetIt(SupabaseClient supabaseClient) {
       supabaseDatabaseServices: getIt<SupabaseDatabaseServices>(),
     ),
   );
-
   // Visits Cubit
-  getIt.registerFactory<VisitsCubit>(()=>VisitsCubit(getIt<VisitsServices>()));
+  getIt.registerFactory<VisitsCubit>(
+    () => VisitsCubit(getIt<VisitsServices>()),
+  );
+
+
+  // Booking Services
+  getIt.registerLazySingleton<BookingServices>(
+    () => BookingServicesImpl(
+      supabaseDatabaseServices: getIt<SupabaseDatabaseServices>(),
+    ),
+  );
+  // Booking cubit
+  getIt.registerFactory<BookingCubit>(
+    () => BookingCubit(getIt<BookingServices>()),
+  );
 }

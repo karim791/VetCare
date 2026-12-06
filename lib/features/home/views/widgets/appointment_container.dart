@@ -87,11 +87,11 @@ class AppointmentContainer extends StatelessWidget {
                       itemBuilder: (context, index) {
                         final appointment = appointments[index];
                         final String day = DateFormat('d')
-                            .format(appointment.appointment);
+                            .format(appointment.startsAt??DateTime.now());
                         final String month = DateFormat(
                           'MMM',
                           'en',
-                        ).format(appointment.appointment).toUpperCase();
+                        ).format(appointment.startsAt??DateTime.now()).toUpperCase();
                         final status = appointment.status.name;
                         return InkWell(
                           onTap: () {

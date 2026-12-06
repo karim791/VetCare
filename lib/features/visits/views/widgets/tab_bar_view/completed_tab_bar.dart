@@ -14,25 +14,26 @@ class CompletedTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     return BlocBuilder<VisitsCubit, VisitsState>(
+    return BlocBuilder<VisitsCubit, VisitsState>(
       buildWhen: (previous, current) =>
           current is VisitsLoading ||
           current is VisitsLoaded ||
           current is VisitsFailure,
       builder: (context, state) {
         return state.whenOrNull(
-              loading: () =>
-                  const Center(child: CircularProgressIndicator(color: AppColors.deepGreen)),
+              loading: () => const Center(
+                child: CircularProgressIndicator(color: AppColors.deepGreen),
+              ),
               loaded: (appointments) {
                 if (appointments == null || appointments.isEmpty) {
-                    return EmptyAppointmentsWidget(
-        icon: Icons.check_rounded,
-        title: 'No completed visits',
-        description: 'Your appointment history will appear here.',
-        onPressed: () {
-          // Navigate to booking page
-        },
-      );
+                  return EmptyAppointmentsWidget(
+                    icon: Icons.check_rounded,
+                    title: 'No completed visits',
+                    description: 'Your appointment history will appear here.',
+                    onPressed: () {
+                      // Navigate to booking page
+                    },
+                  );
                 } else {
                   return ListView.separated(
                     itemCount: appointments.length,
@@ -40,13 +41,12 @@ class CompletedTabBar extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final appointment = appointments[index];
                       final time = DateFormat('hh:mm')
-                          .format(appointment.appointment);
+                          .format(appointment.startsAt ?? DateTime.now());
                       final String day = DateFormat('d')
-                          .format(appointment.appointment);
-                      final String month = DateFormat(
-                        'MMM',
-                        'en',
-                      ).format(appointment.appointment).toUpperCase();
+                          .format(appointment.startsAt ?? DateTime.now());
+                      final String month = DateFormat('MMM', 'en')
+                          .format(appointment.startsAt ?? DateTime.now())
+                          .toUpperCase();
                       final status = appointment.status.name;
                       return AppointmentCard(
                         day: day,
@@ -55,12 +55,11 @@ class CompletedTabBar extends StatelessWidget {
                         status: status,
                         time: time,
                         duration: '30 min',
-                        doctorName:
-                            appointment.doctorName ?? 'Doctor Name',
+                        doctorName: appointment.doctorName ?? 'Doctor Name',
                         clinicName: appointment.clinicName ?? 'Clinic Name',
                         doctorImage: '',
                         onViewDetails: () {},
-                        onGetDirections: () {},
+                        getAddress: () {},
                       );
                     },
                   );

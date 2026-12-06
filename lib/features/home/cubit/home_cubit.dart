@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vetcare/features/home/cubit/home_state.dart';
 
@@ -31,12 +30,12 @@ class HomeCubit extends Cubit<HomeState> {
       },
     );
   }
-   Future<void> fetchAppointments() async {
+
+  Future<void> fetchAppointments() async {
     final appointments = await _homeServices.fetchAppointments();
     appointments.when(
       success: (appointments) {
         emit(HomeState.appointmentsLoaded(appointments));
-
       },
       failure: (error) => emit(HomeState.appointmentsLoadedFailure(error)),
     );
@@ -50,5 +49,9 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
- 
+  Future<void> refreshHome() async {
+    fetchPets();
+    fetchAppointments();
+    fetchClinics();
+  }
 }

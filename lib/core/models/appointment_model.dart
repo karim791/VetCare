@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:json_annotation/json_annotation.dart';
+import 'package:vetcare/core/models/appointment_slot_model.dart';
 
 part 'appointment_model.g.dart';
 
@@ -13,7 +14,6 @@ enum AppointmentStatus {
   @JsonValue('cancelled')
   cancelled,
 }
-
 @JsonSerializable()
 class AppointmentModel {
   final String id;
@@ -28,11 +28,14 @@ class AppointmentModel {
 
   final AppointmentStatus status;
 
-  final DateTime appointment;
+  @JsonKey(
+    name: 'appointment_slots',
+    includeToJson: false,
+  )
+  final AppointmentSlotModel? slot;
 
   final String? doctorName;
   final String? clinicName;
-
 
   const AppointmentModel({
     required this.id,
@@ -40,17 +43,24 @@ class AppointmentModel {
     required this.slotId,
     this.reason,
     required this.status,
-    required this.appointment,
-    this.doctorName='doctor name',
-    this.clinicName='clinic name',
+    this.slot,
+    this.doctorName = 'doctor name',
+    this.clinicName = 'clinic name',
   });
 
-  factory AppointmentModel.fromJson(Map<String, dynamic> json) =>
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  DateTime? get startsAt => slot?.startsAt;
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  DateTime? get endsAt => slot?.endsAt;
+
+  factory AppointmentModel.fromJson(
+    Map<String, dynamic> json,
+  ) =>
       _$AppointmentModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AppointmentModelToJson(this);
-
-  
+  Map<String, dynamic> toJson() =>
+      _$AppointmentModelToJson(this);
 
   AppointmentModel copyWith({
     String? id,
@@ -58,7 +68,7 @@ class AppointmentModel {
     String? slotId,
     String? reason,
     AppointmentStatus? status,
-    DateTime? appointment,
+    AppointmentSlotModel? slot,
     String? doctorName,
     String? clinicName,
   }) {
@@ -68,7 +78,7 @@ class AppointmentModel {
       slotId: slotId ?? this.slotId,
       reason: reason ?? this.reason,
       status: status ?? this.status,
-      appointment: appointment ?? this.appointment,
+      slot: slot ?? this.slot,
       doctorName: doctorName ?? this.doctorName,
       clinicName: clinicName ?? this.clinicName,
     );
