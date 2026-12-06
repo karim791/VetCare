@@ -85,7 +85,7 @@ class ReviewBookingStep extends StatelessWidget {
 
                 const Divider(height: 1, color: AppColors.bookingBorder),
 
-                 BookingSummaryItem(
+                BookingSummaryItem(
                   icon: Icons.local_hospital_outlined,
                   title: clinicName,
                   subtitle: doctorName,
@@ -117,7 +117,7 @@ class ReviewBookingStep extends StatelessWidget {
             decoration: InputDecoration(
               filled: true,
               fillColor: Colors.white,
-              hintText: 'Anything Dr. Patel should know?',
+              hintText: 'Anything $doctorName should know?',
               hintStyle: AppTextStyles.font12GreyRegular,
               contentPadding: EdgeInsets.all(14.r),
 

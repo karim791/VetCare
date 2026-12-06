@@ -21,8 +21,9 @@ class CancelledTabBar extends StatelessWidget {
           current is VisitsFailure,
       builder: (context, state) {
         return state.whenOrNull(
-              loading: () =>
-                  const Center(child: CircularProgressIndicator(color: AppColors.deepGreen)),
+              loading: () => const Center(
+                child: CircularProgressIndicator(color: AppColors.deepGreen),
+              ),
               loaded: (appointments) {
                 if (appointments == null || appointments.isEmpty) {
                   return EmptyAppointmentsWidget(
@@ -41,13 +42,12 @@ class CancelledTabBar extends StatelessWidget {
                     itemBuilder: (context, index) {
                       final appointment = appointments[index];
                       final time = DateFormat('hh:mm')
-                          .format(appointment.appointment);
+                          .format(appointment.startsAt ?? DateTime.now());
                       final String day = DateFormat('d')
-                          .format(appointment.appointment);
-                      final String month = DateFormat(
-                        'MMM',
-                        'en',
-                      ).format(appointment.appointment).toUpperCase();
+                          .format(appointment.startsAt ?? DateTime.now());
+                      final String month = DateFormat('MMM', 'en')
+                          .format(appointment.startsAt ?? DateTime.now())
+                          .toUpperCase();
                       final status = appointment.status.name;
                       return AppointmentCard(
                         day: day,
@@ -60,7 +60,7 @@ class CancelledTabBar extends StatelessWidget {
                         clinicName: appointment.clinicName ?? 'Clinic Name',
                         doctorImage: '',
                         onViewDetails: () {},
-                        onGetDirections: () {},
+                        getAddress: () {},
                       );
                     },
                   );

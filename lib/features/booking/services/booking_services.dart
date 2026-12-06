@@ -19,6 +19,11 @@ abstract class BookingServices {
   });
   Future<ApiResult<List<PetModel>>> fetchpets();
   Future<ApiResult<DoctorModel>> fetchdoctorbyId(String doctorId);
+  Future<ApiResult<void>> confirmBooking({
+  required String petId,
+  required String slotId,
+  required String reason,
+});
 }
 
 class BookingServicesImpl implements BookingServices {
@@ -122,6 +127,30 @@ Future<ApiResult<DoctorModel>> fetchdoctorbyId(
     );
 
     return ApiResult.success(doctor);
+  } catch (error, stackTrace) {
+    return ApiResult.failure(
+      SupabaseErrorHandler.handle(error, stackTrace),
+    );
+  }
+}
+
+@override
+Future<ApiResult<void>> confirmBooking({
+  required String petId,
+  required String slotId,
+  required String reason,
+}) async {
+  try {
+    await supabaseDatabaseServices.insertRow(
+      table: 'appointments',
+      values: {
+        'pet_id': petId,
+        'slot_id': slotId,
+        'reason': reason,
+      },
+    );
+
+    return const ApiResult<void>.success(null);
   } catch (error, stackTrace) {
     return ApiResult.failure(
       SupabaseErrorHandler.handle(error, stackTrace),

@@ -16,7 +16,7 @@ class AppointmentCard extends StatelessWidget {
   final String doctorImage;
 
   final VoidCallback onViewDetails;
-  final VoidCallback onGetDirections;
+  final VoidCallback getAddress;
   final VoidCallback? onMorePressed;
 
   const AppointmentCard({
@@ -31,7 +31,7 @@ class AppointmentCard extends StatelessWidget {
     required this.clinicName,
     required this.doctorImage,
     required this.onViewDetails,
-    required this.onGetDirections,
+    required this.getAddress,
     this.onMorePressed,
   });
 
@@ -222,6 +222,7 @@ class AppointmentCard extends StatelessWidget {
           child: SizedBox(
             height: 44.h,
             child: OutlinedButton(
+              // TODO : edit when build appointment_details page
               onPressed: onViewDetails,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.deepGreen,
@@ -243,7 +244,8 @@ class AppointmentCard extends StatelessWidget {
           child: SizedBox(
             height: 44.h,
             child: ElevatedButton(
-              onPressed: onGetDirections,
+              // TODO : edit when build get_address page
+              onPressed: getAddress,
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.deepGreen,
                 foregroundColor: Colors.white,
@@ -255,7 +257,7 @@ class AppointmentCard extends StatelessWidget {
                 padding: EdgeInsets.zero,
               ),
               child: Text(
-                'Get Location',
+                'Get Address',
                 style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600),
               ),
             ),

@@ -66,11 +66,11 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
 
       case 1:
       case 2:
-      return visitSelected &&
-    slotSelected &&
-    !state.doctorLoading &&
-    state.doctorError == null &&
-    state.selectedDoctor != null;
+        return visitSelected &&
+            slotSelected &&
+            !state.doctorLoading &&
+            state.doctorError == null &&
+            state.selectedDoctor != null;
 
       default:
         return false;
@@ -100,6 +100,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
   }
 
   void previousStep() {
+    if (context.read<BookingCubit>().state.bookingLoading) return;
     if (isSuccessPage) return;
 
     if (currentStep > 0) {
@@ -112,25 +113,30 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
     }
   }
 
-  void confirmBooking() {
-    final state = context.read<BookingCubit>().state;
+  Future<void> confirmBooking() async {
+    final cubit = context.read<BookingCubit>();
 
-    if (!canContinue(state)) return;
+    if (!canContinue(cubit.state) ||
+        cubit.state.bookingLoading ||
+        cubit.state.bookingConfirmed) {
+      return;
+    }
 
-    final bookingData = {
-      'clinic_id': state.selectedClinicId,
-      'service': state.selectedService?.name,
-      'date': selectedDate.toIso8601String(),
-      'time': selectedTime,
-      'notes': _notesController.text.trim(),
-      'pet_id': state.selectedPetId!,
-      'slot_id': state.selectedSlot!.id,
-    };
+    final success = await cubit.confirmBooking(notes: _notesController.text);
 
-    debugPrint(bookingData.toString());
+    if (!mounted) return;
 
-    // TODO: Call BookingCubit.confirmBooking().
-    // Call showSuccessPage() only after backend success.
+    if (success) {
+      showSuccessPage();
+      return;
+    }
+
+    final error = cubit.state.bookingError;
+
+    if (error != null) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(error.message)));
+    }
   }
 
   void navigateToTab(int index) {
@@ -246,7 +252,7 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                       'h:mm a',
                       'en',
                     ).format(appointmentDate);
-                    final doctor=state.selectedDoctor;
+                    final doctor = state.selectedDoctor;
                     return ReviewBookingStep(
                       service: service,
                       clinicName: clinic.name,
@@ -257,8 +263,8 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                       petSpecies: pet.breed ?? 'Not Provided',
                       petAge:
                           '${pet.age} ${pet.age == '1' ? 'year' : 'years'} old',
-                      petImage: pet.image??'',
-                      doctorName:doctor?.name ??'Clinic\'s Doctor',
+                      petImage: pet.image ?? '',
+                      doctorName: doctor?.name ?? 'Clinic\'s Doctor',
                     );
                   },
                 ),
@@ -271,17 +277,17 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                     final pet = state.pets
                         .where((pet) => pet.id == state.selectedPetId)
                         .firstOrNull;
-                    final doctor=state.selectedDoctor;
+                    final doctor = state.selectedDoctor;
                     return BookingSuccessPage(
                       petName: pet!.name,
                       serviceName: state.selectedService?.name ?? '',
-                      doctorName: doctor?.name??'Clinic\'s Doctor',
+                      doctorName: doctor?.name ?? 'Clinic\'s Doctor',
                       clinicName: clinic?.name ?? '',
                       appointmentDate: selectedDate,
                       appointmentTime: selectedTime ?? '',
 
                       onViewAppointments: () {
-                        navigateToTab(1);
+                        navigateToTab(3);
                       },
 
                       onBackToHome: () {
@@ -302,10 +308,15 @@ class _BookAppointmentPageState extends State<BookAppointmentPage> {
                 padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 14.h),
                 child: BlocBuilder<BookingCubit, BookingState>(
                   builder: (context, state) {
-                    final enabled = canContinue(state);
+                    final enabled =
+                        canContinue(state) &&
+                        !state.bookingLoading &&
+                        !state.bookingConfirmed;
 
                     return MainButton(
-                      buttonText: currentStep == 2
+                      buttonText: state.bookingLoading
+                          ? 'Confirming...'
+                          : currentStep == 2
                           ? 'Confirm booking'
                           : 'Continue',
                       textStyle: AppTextStyles.font16WhiteSemiBold,

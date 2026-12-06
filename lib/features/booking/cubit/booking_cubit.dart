@@ -10,6 +10,7 @@ class BookingCubit extends Cubit<BookingState> {
   final BookingServices _bookingServices;
 
   BookingCubit(this._bookingServices) : super(const BookingState());
+  //for me => using one state and use the parameters to controll the loading, success and error
 
   int _servicesRequestId = 0;
   int _slotsRequestId = 0;
@@ -280,4 +281,64 @@ class BookingCubit extends Cubit<BookingState> {
       },
     );
   }
+
+ /// =========================================================================================================================
+  ///  Confirm Booking
+  /// =========================================================================================================================
+  Future<bool> confirmBooking({
+  required String notes,
+}) async {
+  if (isClosed ||
+      state.bookingLoading ||
+      state.bookingConfirmed) {
+    return false;
+  }
+
+  final petId = state.selectedPetId;
+  final slot = state.selectedSlot;
+  final service = state.selectedService;
+
+  if (petId == null || slot == null || service == null) {
+    return false;
+  }
+
+  // The current appointments table stores the visit description in reason.
+  final trimmedNotes = notes.trim();
+  final reason = trimmedNotes.isEmpty
+      ? service.name
+      : '${service.name}\n$trimmedNotes';
+
+  emit(state.copyWith(
+    bookingLoading: true,
+    bookingError: null,
+  ));
+
+  final result = await _bookingServices.confirmBooking(
+    petId: petId,
+    slotId: slot.id,
+    reason: reason,
+  );
+
+  if (isClosed) return false;
+
+  return result.when(
+    success: (_) {
+      emit(state.copyWith(
+        bookingLoading: false,
+        bookingConfirmed: true,
+        bookingError: null,
+      ));
+
+      return true;
+    },
+    failure: (error) {
+      emit(state.copyWith(
+        bookingLoading: false,
+        bookingError: error.errorModel,
+      ));
+
+      return false;
+    },
+  );
+}
 }

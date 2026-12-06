@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
+import 'package:vetcare/core/models/appointment_model.dart';
 
 class SupabaseDatabaseServices {
   final SupabaseClient _db;
@@ -252,7 +252,9 @@ class SupabaseDatabaseServices {
     }
   }
 
-  Future<List<Map<String, dynamic>>> fetchAppointmentNames(String appointmentId) async {
+  Future<List<Map<String, dynamic>>> fetchAppointmentNames(
+    String appointmentId,
+  ) async {
     try {
       final data = await _db.rpc(
         'get_appointment_names',
@@ -260,11 +262,33 @@ class SupabaseDatabaseServices {
       );
       final rows = data as List<dynamic>;
 
-  return rows
-      .map<Map<String, dynamic>>(
-        (row) => Map<String, dynamic>.from(row as Map),
+      return rows
+          .map<Map<String, dynamic>>(
+            (row) => Map<String, dynamic>.from(row as Map),
+          )
+          .toList();
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<List<AppointmentModel>> fetchAppointments() async {
+    try {
+      final response = await _db.from('appointments').select('''
+      *,
+      appointment_slots (
+        id,
+        clinic_id,
+        doctor_id,
+        starts_at,
+        available
       )
-      .toList();
+    ''');
+
+      final appointments = response
+          .map((json) => AppointmentModel.fromJson(json))
+          .toList();
+      return appointments;
     } catch (e) {
       rethrow;
     }

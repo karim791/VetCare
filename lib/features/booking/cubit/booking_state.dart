@@ -27,7 +27,7 @@ abstract class BookingState with _$BookingState {
     DateTime? selectedDate,
     AppointmentSlotModel? selectedSlot,
     SupabaseErrorModel? slotsError,
-    //pets 
+    //pets
     @Default([]) List<PetModel> pets,
     @Default(false) bool petsLoading,
     String? selectedPetId,
@@ -36,5 +36,9 @@ abstract class BookingState with _$BookingState {
     DoctorModel? selectedDoctor,
     @Default(false) bool doctorLoading,
     SupabaseErrorModel? doctorError,
+    //confirm booking
+    @Default(false) bool bookingLoading,
+    @Default(false) bool bookingConfirmed,
+    SupabaseErrorModel? bookingError,
   }) = _BookingState;
 }

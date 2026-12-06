@@ -27,11 +27,7 @@ class HomeServicesImpl implements HomeServices {
   @override
   Future<ApiResult<List<AppointmentModel>>> fetchAppointments() async {
     try {
-      final reponse = await supabaseDatabaseServices.fetchRows(
-        table: 'appointments',
-        builder: (Map<String, dynamic> data, String id) =>
-            AppointmentModel.fromJson(data),
-      );
+      final reponse = await supabaseDatabaseServices.fetchAppointments();
       return ApiResult.success(reponse);
     } catch (error, stackTrace) {
       return ApiResult.failure(SupabaseErrorHandler.handle(error, stackTrace));
