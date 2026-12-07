@@ -41,4 +41,19 @@ class VisitsCubit extends Cubit<VisitsState> {
       failure: (error) => emit(VisitsState.failure(error)),
     );
   }
+
+  Future<ApiResult<void>> cancelAppointment(String appointmentId) async {
+  final result = await _visitsServices.cancelAppointment(appointmentId);
+
+  await result.when<Future<void>>(
+    success: (_) async {
+      if (!isClosed) {
+        await fetchAppointmentsList(status: 'confirmed');
+      }
+    },
+    failure: (_) async {},
+  );
+
+  return result;
+}
 }

@@ -6,6 +6,7 @@ import 'package:vetcare/features/visits/cubit/visits_cubit.dart';
 import 'package:vetcare/features/visits/views/widgets/appointment_card.dart';
 import 'package:vetcare/features/visits/views/widgets/empty_appointment_widget.dart';
 
+import '../../../../../core/services/api_result.dart';
 import '../../../../../core/utils/themes/app_colors.dart';
 import '../../../cubit/visits_state.dart';
 
@@ -66,7 +67,30 @@ class ConfirmedTabBar extends StatelessWidget {
                           clinicName: appointment.clinicName ?? 'Clinic Name',
                           doctorImage: '',
                           onViewDetails: () {},
-                          getAddress: () {},
+                          cancelButton: () async {
+                            final result = await context
+                                .read<VisitsCubit>()
+                                .cancelAppointment(appointment.id);
+
+                            if (!context.mounted) return;
+
+                            result.when(
+                              success: (_) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Appointment cancelled successfully.',
+                                    ),
+                                  ),
+                                );
+                              },
+                              failure: (error) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text(error.message)),
+                                );
+                              },
+                            );
+                          },
                         );
                       },
                     ),

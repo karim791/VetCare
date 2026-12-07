@@ -272,7 +272,7 @@ class SupabaseDatabaseServices {
     }
   }
 
-  Future<List<AppointmentModel>> fetchAppointments() async {
+  Future<List<AppointmentModel>> fetchAppointments({required String status}) async {
     try {
       final response = await _db.from('appointments').select('''
       *,
@@ -283,7 +283,7 @@ class SupabaseDatabaseServices {
         starts_at,
         available
       )
-    ''');
+    ''').eq('status', status);
 
       final appointments = response
           .map((json) => AppointmentModel.fromJson(json))

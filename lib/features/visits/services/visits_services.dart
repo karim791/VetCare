@@ -9,6 +9,7 @@ abstract class VisitsServices {
   Future<List<Map<String, dynamic>>> fetchAppointmentNames(
     String appointmentId,
   );
+  Future<ApiResult<void>> cancelAppointment(String appointmentId);
 }
 
 class VisitsServicesImpl implements VisitsServices {
@@ -20,7 +21,7 @@ class VisitsServicesImpl implements VisitsServices {
     String status,
   ) async {
     try {
-      final result = await supabaseDatabaseServices.fetchAppointments();
+      final result = await supabaseDatabaseServices.fetchAppointments(status: status);
       return ApiResult.success(result);
     } catch (error, stackTrace) {
       return ApiResult.failure(SupabaseErrorHandler.handle(error, stackTrace));
@@ -36,5 +37,20 @@ class VisitsServicesImpl implements VisitsServices {
     );
 
     return response;
+  }
+
+  @override
+  Future<ApiResult<void>> cancelAppointment(String appointmentId) async {
+    try {
+      await supabaseDatabaseServices.updateRow(
+        table: 'appointments',
+        values: {'status': 'cancelled'},
+        column: 'id',
+        value: appointmentId,
+      );
+      return const ApiResult<void>.success(null);
+    } catch (error, stackTrace) {
+      return ApiResult.failure(SupabaseErrorHandler.handle(error, stackTrace));
+    }
   }
 }
