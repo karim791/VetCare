@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vetcare/core/services/supabase_database_services.dart';
 import 'package:vetcare/features/auth/cubit/auth_cubit.dart';
@@ -13,7 +14,8 @@ import 'package:vetcare/features/visits/services/visits_services.dart';
 
 final getIt = GetIt.instance;
 
-void setupGetIt(SupabaseClient supabaseClient) {
+void setupGetIt(SupabaseClient supabaseClient,SharedPreferences preferences) {
+  getIt.registerSingleton<SharedPreferences>(preferences);
   // PersistentTapController
   getIt.registerLazySingleton<PersistentTabController>(
     () => PersistentTabController(initialIndex: 0),

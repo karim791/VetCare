@@ -24,7 +24,7 @@ class VetCareApp extends StatelessWidget {
               scaffoldBackgroundColor: AppColors.background,
             ),
             title: 'VetCare',
-            initialRoute: AppRoutes.bottomNav,
+            initialRoute: AppRoutes.onBoardingPage,
             onGenerateRoute: appRouter.onGenerateRoutes,
           );
         },

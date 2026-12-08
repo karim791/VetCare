@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vetcare/core/helpers/app_regex.dart';
 import 'package:vetcare/core/helpers/extension.dart';
 import 'package:vetcare/core/helpers/spacing.dart';
-import 'package:vetcare/core/utils/router/app_routes.dart';
 import 'package:vetcare/core/utils/themes/app_colors.dart';
 import 'package:vetcare/core/utils/themes/text_styles.dart';
 import 'package:vetcare/core/views/widgets/general_text_field.dart';
@@ -214,7 +213,6 @@ class _SignUpTextFieldsWithButtonState
                 },
                 signUpSuccess: () {
                   context.pop();
-                  context.pushAndRemoveUntil(AppRoutes.bottomNav);
                 },
                 signUpFailure: (error) {
                   showDialog(

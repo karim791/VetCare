@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vetcare/core/di/dependency_injection.dart';
 import 'package:vetcare/core/helpers/app_constant.dart';
@@ -15,9 +16,9 @@ void main() async {
     url: AppConstant.supabaseUrl,
     publishableKey: AppConstant.publishableKey,
   );
-  final supabase = Supabase.instance.client;
-
-  setupGetIt(supabase);
+  final preferences = await SharedPreferences.getInstance();
+  setupGetIt(Supabase.instance.client,preferences);
+  
 
   runApp(VetCareApp(appRouter: AppRouter()));
 }
