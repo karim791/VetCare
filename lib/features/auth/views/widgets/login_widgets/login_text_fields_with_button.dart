@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:vetcare/core/helpers/extension.dart';
 import 'package:vetcare/core/helpers/spacing.dart';
-import 'package:vetcare/core/utils/router/app_routes.dart';
 import 'package:vetcare/core/utils/themes/app_colors.dart';
 import 'package:vetcare/core/utils/themes/text_styles.dart';
 import 'package:vetcare/core/views/widgets/general_text_field.dart';
@@ -114,7 +113,7 @@ class _TextFieldsWithButtonState extends State<TextFieldsWithButton> {
                 },
                 loginsuccess: () {
                   context.pop();
-                  context.pushAndRemoveUntil(AppRoutes.bottomNav);
+        
                 },
                 loginFailure: (error) {
                   showDialog(

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:vetcare/core/di/dependency_injection.dart';
 import 'package:vetcare/core/utils/router/app_routes.dart';
 import 'package:vetcare/core/views/pages/bottom_nav_bar.dart';
+import 'package:vetcare/core/views/widgets/auth_gate.dart';
 import 'package:vetcare/features/auth/cubit/auth_cubit.dart';
 import 'package:vetcare/features/auth/views/pages/sign_up_page.dart';
 import 'package:vetcare/features/booking/cubit/booking_cubit.dart';
@@ -19,7 +22,21 @@ class AppRouter {
   Route<dynamic>? onGenerateRoutes(RouteSettings settings) {
     switch (settings.name) {
       case AppRoutes.onBoardingPage:
-        return MaterialPageRoute(builder: (_) => OnBoardingPage());
+        final completed =
+            getIt<SharedPreferences>().getBool('onboarding_completed') ?? false;
+
+        return MaterialPageRoute(
+          settings: settings,
+          builder: (_) {
+            if (!completed) {
+              return const OnBoardingPage();
+            }
+            return BlocProvider(
+              create: (_) => getIt<AuthCubit>(),
+              child: AuthGate(supabase: getIt<SupabaseClient>()),
+            );
+          },
+        );
       case AppRoutes.loginPage:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
@@ -41,7 +58,9 @@ class AppRouter {
       case AppRoutes.bookingPage:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (context) => getIt<BookingCubit>()..fetchpets()..fetchClinics(),
+            create: (context) => getIt<BookingCubit>()
+              ..fetchpets()
+              ..fetchClinics(),
             child: const BookAppointmentPage(),
           ),
         );
